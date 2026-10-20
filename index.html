@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sari-Sari Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ========== LOG IN / SIGN UP SCREEN (covers the app until you are logged in) ========== -->
+  <section id="auth-screen">
+    <h2 id="auth-title">Log in</h2>
+    <p class="muted" id="auth-subtitle">Welcome back to your store.</p>
+
+    <label>Username</label>
+    <input id="auth-username" type="text" autocomplete="username" autocapitalize="none" placeholder="Example: juan_store">
+    <label>Password</label>
+    <input id="auth-password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+
+    <p id="auth-error" class="auth-error"></p>
+
+    <button class="btn" id="auth-submit" onclick="submitAuth()">Log in</button>
+    <button class="link-btn" id="auth-switch" onclick="switchAuthMode()">No account yet? Sign up</button>
+  </section>
+
+  <!-- TOP HEADER: the title changes for each page -->
+  <header>
+    <h1 id="page-title">Products</h1>
+    <button class="logout" onclick="logout()">Log out</button>
+  </header>
+
+  <main>
+
+    <!-- ========== PAGE 1: PRODUCTS ========== -->
+    <section id="page-products" class="page">
+      <input id="search" type="search" placeholder="Search products" oninput="renderProducts()">
+      <div id="product-list"></div>
+      <button class="btn fab" onclick="openProduct()">+ Add product</button>
+    </section>
+
+    <!-- ========== PAGE 2: DAILY RECORD ========== -->
+    <section id="page-daily" class="page hidden">
+      <label>Date</label>
+      <input id="daily-date" type="date" onchange="renderDaily()">
+      <p class="muted">Opening = your stock from the last save. Type the closing count at the end of the day.</p>
+      <div id="daily-list"></div>
+      <button class="btn" onclick="saveDaily()">Save daily record</button>
+    </section>
+
+    <!-- ========== PAGE 3: FEE / SERVICES ========== -->
+    <section id="page-fee" class="page hidden">
+      <div class="hero">Fees earned today <strong id="fee-total">₱0</strong></div>
+
+      <div class="card">
+        <label>Service</label>
+        <select id="fee-type">
+          <option>GCash Cash In</option>
+          <option>GCash Cash Out</option>
+          <option>Load</option>
+          <option>Other</option>
+        </select>
+        <label>Amount (₱)</label>
+        <input id="fee-amount" type="number" inputmode="decimal" placeholder="0">
+        <label>Fee you earned (₱)</label>
+        <input id="fee-fee" type="number" inputmode="decimal" placeholder="0">
+        <button class="btn" onclick="addFee()">Save record</button>
+      </div>
+
+      <h3>Today's records</h3>
+      <div id="fee-list"></div>
+    </section>
+
+    <!-- ========== PAGE 4: PROFIT ========== -->
+    <section id="page-profit" class="page hidden">
+      <div class="chips">
+        <button class="btn light small" onclick="setRange('today')">Today</button>
+        <button class="btn light small" onclick="setRange('week')">7 days</button>
+        <button class="btn light small" onclick="setRange('month')">This month</button>
+      </div>
+
+      <div class="two">
+        <div><label>From</label><input id="profit-from" type="date" onchange="renderProfit()"></div>
+        <div><label>To</label><input id="profit-to" type="date" onchange="renderProfit()"></div>
+      </div>
+
+      <div class="hero">Profit <strong id="profit-total">₱0</strong></div>
+
+      <div class="card">
+        <div class="row"><span>Product sales</span><b id="profit-sales">₱0</b></div>
+        <div class="row"><span>Cost of products</span><b id="profit-cost">₱0</b></div>
+        <div class="row"><span>GCash &amp; load fees</span><b id="profit-fees">₱0</b></div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 5: UTANG ========== -->
+    <section id="page-utang" class="page hidden">
+      <div class="card owe">Total unpaid <strong id="utang-total">₱0</strong></div>
+      <div id="utang-list"></div>
+      <button class="btn fab" onclick="openUtang()">+ Add utang</button>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav>
+    <button data-page="products" onclick="showPage('products')"><span>📦</span>Products</button>
+    <button data-page="daily"    onclick="showPage('daily')"><span>📋</span>Daily</button>
+    <button data-page="fee"      onclick="showPage('fee')"><span>💳</span>Fee</button>
+    <button data-page="profit"   onclick="showPage('profit')"><span>💰</span>Profit</button>
+    <button data-page="utang"    onclick="showPage('utang')"><span>👥</span>Utang</button>
+  </nav>
+
+  <!-- small message that shows for 2 seconds, e.g. "Saved!" -->
+  <div id="message" class="hidden"></div>
+</div>
+
+<!-- ========== POP-UP: ADD / EDIT PRODUCT ========== -->
+<dialog id="product-dialog">
+  <h2 id="product-dialog-title">Add product</h2>
+  <label>Product name</label>
+  <input id="product-name" type="text">
+  <label>Selling price (₱)</label>
+  <input id="product-price" type="number" inputmode="decimal">
+  <label>Cost price (₱)</label>
+  <input id="product-cost" type="number" inputmode="decimal">
+  <label>Stock (pieces)</label>
+  <input id="product-stock" type="number" inputmode="numeric">
+  <button class="btn" onclick="saveProduct()">Save product</button>
+  <button class="btn danger" id="product-delete" onclick="deleteProduct()">Delete product</button>
+  <button class="btn light" onclick="closeDialog('product-dialog')">Cancel</button>
+</dialog>
+
+<!-- ========== POP-UP: ADD / EDIT UTANG ========== -->
+<dialog id="utang-dialog">
+  <h2 id="utang-dialog-title">Add utang</h2>
+  <label>Customer name</label>
+  <input id="utang-name" type="text">
+  <label>Amount owed (₱)</label>
+  <input id="utang-amount" type="number" inputmode="decimal">
+  <label>Date</label>
+  <input id="utang-date" type="date">
+  <button class="btn" onclick="saveUtang()">Save</button>
+  <button class="btn light" id="utang-paid" onclick="markPaidFromDialog()">Mark as paid</button>
+  <button class="btn danger" id="utang-delete" onclick="deleteUtang()">Delete record</button>
+  <button class="btn light" onclick="closeDialog('utang-dialog')">Cancel</button>
+</dialog>
+
+<!-- Supabase library (needed for log in / sign up) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
