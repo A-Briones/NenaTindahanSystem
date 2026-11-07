@@ -179,7 +179,19 @@ input, select {
 /* ---------- SMALL THINGS ---------- */
 .muted { color: #5b6577; font-size: 13px; margin: 0; }
 .small-text { font-size: 12px; }                       /* a little smaller than .muted (13px) */
-#daily-carry { margin: 0 0 12px; }                     /* button below the date */
+.small-label { color: #5b6577; font-size: 12px; font-weight: 500; }   /* muted "Opening" / "Closing" */
+/* small plain button below the date */
+#daily-carry {
+  height: 36px;
+  padding: 0 12px;
+  margin: 0 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: white;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+}
 .daily-head { padding: 0 15px 6px; }                   /* "Opening" / "Closing" above the products, lined up with the inputs (card padding 14px + border 1px) */
 .low   { color: #b54708; font-weight: 700; }
 .paid  { opacity: 0.6; }

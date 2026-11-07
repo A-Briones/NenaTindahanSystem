@@ -262,7 +262,7 @@ async function renderDaily() {
     html = `<p class="empty">Add products first (Products page).</p>`;
   } else {
     // the Opening / Closing labels are shown once, above all the products
-    html = `<div class="two daily-head"><label>Opening</label><label>Closing</label></div>` + html;
+    html = `<div class="two daily-head"><span class="small-label">Opening</span><span class="small-label">Closing</span></div>` + html;
   }
   $("daily-list").innerHTML = html;
 }
