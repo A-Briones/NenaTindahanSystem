@@ -132,14 +132,18 @@ input, select {
 .btn-row .btn { flex: 1; }
 
 /* small round buttons beside the Daily Record inputs */
-.field-row { display: flex; gap: 6px; align-items: center; margin: 8px 0 0; }
-/* Both inputs get the same width: the full row minus room for TWO buttons (2 x 42px + 2 gaps of 6px = 96px).
+.field-row { display: flex; gap: 4px; align-items: center; margin: 4px 0 0; }
+/* Both inputs get the same width: the full row minus room for TWO buttons (2 x 38px + 2 gaps of 4px = 84px).
    So Opening (1 button) and Closing (2 buttons) inputs are equal; Opening just has empty space on the right. */
-.field-row input { flex: none; width: calc(100% - 96px); min-width: 0; margin: 0; padding: 0 8px; }
+.field-row input { flex: none; width: calc(100% - 84px); height: 40px; min-width: 0; margin: 0; padding: 0 8px; }
+/* hide the tiny up/down arrows some browsers add inside number inputs; they eat the space the numbers need */
+.field-row input::-webkit-outer-spin-button,
+.field-row input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.field-row input[type=number] { -moz-appearance: textfield; }
 .step-btn {
   flex: none;
-  width: 42px;
-  height: 48px;
+  width: 38px;
+  height: 40px;
   border: 1px solid #cbd5e1;
   border-radius: 12px;
   background: white;
@@ -187,16 +191,18 @@ input, select {
   margin: 0 0 12px;
   border: 1px solid #cbd5e1;
   border-radius: 10px;
-  background: #16a34a;             /* green */
-  border-color: #16a34a;
+  background: #1e40af;             /* the app's blue */
+  border-color: #1e40af;
   color: white;
   font-size: 13px;
   font-weight: 500;
 }
-/* The inputs sit 12px further inside each product so the product name stands out.
-   "Opening" / "Closing" above the products line up with them (card padding 14px + border 1px + 12px) */
-.daily-inputs { padding: 0 12px; }
-.daily-head { padding: 0 27px 6px; }
+/* Daily cards are a bit tighter on top and bottom */
+#daily-list .card { padding: 10px 14px; }
+/* The inputs sit 8px further inside each product so the product name stands out.
+   "Opening" / "Closing" above the products line up with them (card padding 14px + border 1px + 8px) */
+.daily-inputs { padding: 0 8px; }
+.daily-head { padding: 0 23px 4px; }
 .low   { color: #b54708; font-weight: 700; }
 .paid  { opacity: 0.6; }
 .empty { text-align: center; color: #5b6577; padding: 30px 0; }
