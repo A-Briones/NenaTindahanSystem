@@ -48,7 +48,7 @@
     <section id="page-daily" class="page hidden">
       <label>Date</label>
       <input id="daily-date" type="date" onchange="renderDaily()">
-      <p class="muted">Opening = your stock from the last save. Type the closing count at the end of the day.</p>
+      <button class="btn light" id="daily-carry" onclick="useLastClosing()">Use last closing as opening</button>
       <div id="daily-list"></div>
       <button class="btn" onclick="saveDaily()">Save daily record</button>
     </section>

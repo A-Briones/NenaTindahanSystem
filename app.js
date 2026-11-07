@@ -245,20 +245,14 @@ async function renderDaily() {
       <div class="card">
         <b>${esc(p.name)}</b>
         <div class="two">
-          <div>
-            <label class="small-label">Opening</label>
-            <div class="field-row">
-              <input id="open-${p.id}" type="number" inputmode="numeric" value="${opening}">
-              <button class="step-btn stock" onclick="addStock(${p.id})">+</button>
-            </div>
+          <div class="field-row">
+            <input id="open-${p.id}" type="number" inputmode="numeric" value="${opening}">
+            <button class="step-btn stock" onclick="addStock(${p.id})">+</button>
           </div>
-          <div>
-            <label class="small-label">Closing</label>
-            <div class="field-row">
-              <input id="close-${p.id}" type="number" inputmode="numeric" value="${closing}">
-              <button class="step-btn" onclick="changeClosing(${p.id}, -1)">−</button>
-              <button class="step-btn" onclick="changeClosing(${p.id}, 1)">+</button>
-            </div>
+          <div class="field-row">
+            <input id="close-${p.id}" type="number" inputmode="numeric" value="${closing}">
+            <button class="step-btn" onclick="changeClosing(${p.id}, -1)">−</button>
+            <button class="step-btn" onclick="changeClosing(${p.id}, 1)">+</button>
           </div>
         </div>
       </div>`;
@@ -266,8 +260,46 @@ async function renderDaily() {
 
   if (html === "") {
     html = `<p class="empty">Add products first (Products page).</p>`;
+  } else {
+    // the Opening / Closing labels are shown once, above all the products
+    html = `<div class="two daily-head"><label>Opening</label><label>Closing</label></div>` + html;
   }
   $("daily-list").innerHTML = html;
+}
+
+// The "Use last closing as opening" button below the date.
+// For each product it finds the most recent closing BEFORE the chosen date
+// and puts that number in the Opening box. Nothing is saved until "Save daily record".
+async function useLastClosing() {
+  const date = $("daily-date").value;
+  if (date === "") {
+    alert("Please choose a date.");
+    return;
+  }
+
+  // newest records first, so the first one we meet for a product is its last closing
+  const result = await db.from("daily_records").select("product_id, closing").lt("date", date).order("date", { ascending: false });
+  if (failed(result.error)) return;
+
+  const last = {};
+  for (const r of result.data) {
+    if (last[r.product_id] === undefined) last[r.product_id] = r.closing;
+  }
+
+  let count = 0;
+  for (const p of data.products) {
+    const input = $("open-" + p.id);
+    if (input && last[p.id] !== undefined) {
+      input.value = last[p.id];
+      count++;
+    }
+  }
+
+  if (count === 0) {
+    showMessage("No earlier record found");
+  } else {
+    showMessage("Opening filled from last closing");
+  }
 }
 
 // The − and + buttons beside the Closing input. amount is -1 or +1.

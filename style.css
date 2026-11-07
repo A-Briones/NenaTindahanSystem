@@ -132,7 +132,7 @@ input, select {
 .btn-row .btn { flex: 1; }
 
 /* small round buttons beside the Daily Record inputs */
-.field-row { display: flex; gap: 6px; align-items: center; margin: 4px 0 0; }
+.field-row { display: flex; gap: 6px; align-items: center; margin: 8px 0 0; }
 /* Both inputs get the same width: the full row minus room for TWO buttons (2 x 42px + 2 gaps of 6px = 96px).
    So Opening (1 button) and Closing (2 buttons) inputs are equal; Opening just has empty space on the right. */
 .field-row input { flex: none; width: calc(100% - 96px); min-width: 0; margin: 0; padding: 0 8px; }
@@ -179,8 +179,8 @@ input, select {
 /* ---------- SMALL THINGS ---------- */
 .muted { color: #5b6577; font-size: 13px; margin: 0; }
 .small-text { font-size: 12px; }                       /* a little smaller than .muted (13px) */
-.small-label { color: #5b6577; font-size: 12px; font-weight: 500; }   /* muted "Opening" / "Closing" */
-#page-daily > .muted { margin-bottom: 12px; }          /* space below the text under the date */
+#daily-carry { margin: 0 0 12px; }                     /* button below the date */
+.daily-head { padding: 0 15px 6px; }                   /* "Opening" / "Closing" above the products, lined up with the inputs (card padding 14px + border 1px) */
 .low   { color: #b54708; font-weight: 700; }
 .paid  { opacity: 0.6; }
 .empty { text-align: center; color: #5b6577; padding: 30px 0; }
