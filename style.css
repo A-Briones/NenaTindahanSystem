@@ -22,7 +22,7 @@ body {
 
 header {
   background: #092C4C;
-  padding: 16px;
+  padding: 10px 16px;
   border-bottom: 1px solid #e3e8f0;
   display: flex;                   /* title on the left, Log out on the right */
   justify-content: space-between;
