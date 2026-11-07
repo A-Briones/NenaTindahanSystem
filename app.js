@@ -244,7 +244,7 @@ async function renderDaily() {
     html += `
       <div class="card">
         <b>${esc(p.name)}</b>
-        <div class="two">
+        <div class="two daily-inputs">
           <div class="field-row">
             <input id="open-${p.id}" type="number" inputmode="numeric" value="${opening}">
             <button class="step-btn stock" onclick="addStock(${p.id})">+</button>

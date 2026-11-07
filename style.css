@@ -187,12 +187,16 @@ input, select {
   margin: 0 0 12px;
   border: 1px solid #cbd5e1;
   border-radius: 10px;
-  background: white;
-  color: #334155;
+  background: #16a34a;             /* green */
+  border-color: #16a34a;
+  color: white;
   font-size: 13px;
   font-weight: 500;
 }
-.daily-head { padding: 0 15px 6px; }                   /* "Opening" / "Closing" above the products, lined up with the inputs (card padding 14px + border 1px) */
+/* The inputs sit 12px further inside each product so the product name stands out.
+   "Opening" / "Closing" above the products line up with them (card padding 14px + border 1px + 12px) */
+.daily-inputs { padding: 0 12px; }
+.daily-head { padding: 0 27px 6px; }
 .low   { color: #b54708; font-weight: 700; }
 .paid  { opacity: 0.6; }
 .empty { text-align: center; color: #5b6577; padding: 30px 0; }
