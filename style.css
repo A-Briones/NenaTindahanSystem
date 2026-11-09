@@ -55,7 +55,7 @@ header {
   border: 1px solid var(--input-line);
   border-radius: 10px;
   background: none;
-  color: var(--text-soft);
+  color: var(--main);
   font-size: 13px;
 }
 
@@ -82,7 +82,7 @@ header {
   font-weight: 600;
 }
 
-h1 { margin: 0; font-size: 20px; color: var(--text); }
+h1 { margin: 0; font-size: 20px; color: var(--main); }   /* blue, same as the active menu tab */
 h3 { margin: 16px 0 8px; }
 
 main {
