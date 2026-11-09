@@ -39,14 +39,17 @@
 
     <!-- ========== PAGE 1: PRODUCTS ========== -->
     <section id="page-products" class="page">
-      <input id="search" type="search" placeholder="Search products" oninput="renderProducts()">
+      <div class="inline-field">
+        <label for="search">Search</label>
+        <input id="search" type="search" placeholder="Product name" oninput="renderProducts()">
+      </div>
       <div id="product-list"></div>
-      <button class="btn fab" onclick="openProduct()">+ Add product</button>
+      <button class="btn fab" onclick="openProduct()" aria-label="Add product">+</button>
     </section>
 
     <!-- ========== PAGE 2: DAILY RECORD ========== -->
     <section id="page-daily" class="page hidden">
-      <div class="date-row">
+      <div class="inline-field">
         <label for="daily-date">Date</label>
         <input id="daily-date" type="date" onchange="renderDaily()">
       </div>
@@ -104,7 +107,7 @@
     <section id="page-utang" class="page hidden">
       <div class="card owe">Total unpaid <strong id="utang-total">₱0</strong></div>
       <div id="utang-list"></div>
-      <button class="btn fab" onclick="openUtang()">+ Add utang</button>
+      <button class="btn fab" onclick="openUtang()" aria-label="Add utang">+</button>
     </section>
 
   </main>

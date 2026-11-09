@@ -78,8 +78,8 @@ header {
   margin-top: 12px;
   border: 0;
   background: none;
-  color: var(--text-soft);
-  font-size: 14px;
+  color: #7b8a9c;                  /* lighter than the other gray text on purpose: this is the quiet line */
+  font-size: 13px;
   font-weight: 400;
 }
 .link-btn span { color: var(--main); font-weight: 600; }
@@ -177,15 +177,18 @@ input, select {
 .danger { background: white; color: var(--bad); border: 1px solid #f1c0bb; }
 .small  { width: auto; height: 44px; padding: 0 14px; font-size: 14px; margin: 0; }
 
-/* round "+ Add" button that floats above the bottom menu */
+/* round "+" button that floats above the bottom menu (Add product / Add utang) */
 .fab {
   position: absolute;
   right: 16px;
   bottom: 84px;
-  width: auto;
-  height: 52px;
-  padding: 0 20px;
-  border-radius: 26px;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
   box-shadow: 0 6px 16px rgba(42, 91, 215, 0.3);
 }
 
@@ -253,10 +256,10 @@ input, select {
 .list-table .field-row { margin: 0; }
 .list-table .num-input { width: 44px; height: 40px; margin: 0; padding: 0 4px; text-align: center; border: 0; font-weight: 600; }
 .list-table .field-row input { width: 44px; padding: 0 4px; text-align: center; }
-/* Date label and the date box side by side, smaller so they don't take over the page */
-.date-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-.date-row label { color: var(--text-soft); }
-.date-row input { flex: 1; height: 40px; margin: 0; font-weight: 500; padding-right: 16px; }
+/* Label and box side by side (Date on Daily, Search on Products), smaller so they don't take over the page */
+.inline-field { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.inline-field label { color: var(--text-soft); }
+.inline-field input { flex: 1; height: 40px; margin: 0; font-weight: 500; padding-right: 16px; }
 #daily-date::-webkit-calendar-picker-indicator { margin: 0 6px 0 0; }
 .low   { color: var(--warn); font-weight: 700; }
 .paid  { opacity: 0.6; }
