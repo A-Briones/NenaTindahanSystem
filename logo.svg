@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024" role="img" aria-label="Nena Tindahan logo">
+  <rect width="512" height="512" rx="112" fill="#2a5bd7"/>
+  <!-- roof bar -->
+  <rect x="84" y="118" width="344" height="30" rx="15" fill="#ffffff"/>
+  <!-- striped awning with scalloped edge -->
+  <path d="M96 148 H416 V222 A32 32 0 0 1 352 222 A32 32 0 0 1 288 222 A32 32 0 0 1 224 222 A32 32 0 0 1 160 222 A32 32 0 0 1 96 222 Z" fill="#ffffff"/>
+  <path d="M160 148 H224 V222 A32 32 0 0 1 160 222 Z" fill="#d8e3fb"/>
+  <path d="M288 148 H352 V222 A32 32 0 0 1 288 222 Z" fill="#d8e3fb"/>
+  <!-- shop front -->
+  <rect x="120" y="254" width="272" height="150" rx="16" fill="#ffffff"/>
+  <rect x="140" y="278" width="76" height="64" rx="10" fill="#d8e3fb"/>
+  <rect x="296" y="278" width="76" height="64" rx="10" fill="#d8e3fb"/>
+  <rect x="226" y="290" width="60" height="114" rx="12" fill="#1e44a8"/>
+  <circle cx="272" cy="352" r="5" fill="#ffffff"/>
+</svg>

@@ -1,3 +1,19 @@
+/* ---------- COLORS (change them here, everything else follows) ---------- */
+:root {
+  --main: #2a5bd7;          /* one calm blue: buttons, active tab, links */
+  --main-dark: #1e44a8;     /* darker blue: big numbers on the tinted card */
+  --tint: #d8e3fb;          /* light blue tint: big number card */
+  --bg: #e9eef5;            /* page background: cool gray, darker than the white cards so tables stand out */
+  --text: #243447;          /* main text: names, prices, stock, numbers */
+  --text-soft: #5b6b7e;     /* secondary text: labels, cost, profit */
+  --line: #ccd6e3;          /* card and table borders */
+  --line-soft: #e4eaf2;     /* thin lines between table rows */
+  --input-line: #bfcbda;    /* borders of inputs and small buttons */
+  --shadow: 0 1px 3px rgba(20, 40, 80, 0.10);   /* tiny shadow that lifts cards and tables off the page */
+  --good: #15803d;          /* green: save / mark as paid */
+  --bad: #b42318;           /* unpaid / delete */
+}
+
 /* ---------- BASIC SETUP ---------- */
 * {
   box-sizing: border-box;
@@ -6,24 +22,32 @@
 
 body {
   margin: 0;
-  background: #dde3ee;            /* gray area around the app on desktop */
+  background: #d5dde8;            /* gray area around the app on desktop */
+  color: var(--text);                 /* soft dark gray-blue instead of pure black */
 }
+
+/* inputs and pop-ups don't copy the page's text color by themselves */
+input, select, dialog { color: var(--text); }
 
 /* The app stays phone-sized and centered, even on a big screen */
 #app {
   max-width: 430px;
   height: 100dvh;
   margin: 0 auto;
-  background: #f4f6fa;
+  background: var(--bg);
   display: flex;
   flex-direction: column;
   position: relative;
 }
 
+/* logo + page title on the left of the header */
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { width: 32px; height: 32px; border-radius: 8px; }
+
 header {
-  background: #092C4C;
-  padding: 16px;
-  border-bottom: 1px solid #e3e8f0;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
   display: flex;                   /* title on the left, Log out on the right */
   justify-content: space-between;
   align-items: center;
@@ -32,10 +56,10 @@ header {
 .logout {
   height: 34px;
   padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--input-line);
   border-radius: 10px;
   background: none;
-  color: white;
+  color: var(--main);
   font-size: 13px;
 }
 
@@ -44,25 +68,46 @@ header {
   position: absolute;              /* sits on top of the whole app */
   inset: 0;
   z-index: 20;
-  background: #f4f6fa;
-  padding: 56px 24px;
+  background: linear-gradient(180deg, #d3e0fb 0%, var(--bg) 60%);   /* soft blue fading into the page color */
+  padding: 40px 20px 32px;
   overflow-y: auto;
 }
-#auth-screen h2 { margin: 0 0 4px; font-size: 26px; color: #092C4C; }
-#auth-screen .muted { margin-bottom: 24px; }
-.auth-error { color: #b42318; font-size: 14px; min-height: 20px; margin: 0 0 8px; }
+/* the logo and the shop name, centered above the form */
+.auth-brand { text-align: center; margin-bottom: 24px; }
+.auth-logo {
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  box-shadow: 0 10px 24px rgba(42, 91, 215, 0.28);
+}
+.auth-name { margin: 16px 0 6px; font-size: 30px; font-weight: 700; letter-spacing: -0.5px; color: var(--main-dark); }
+.auth-tagline { margin: 0 auto; max-width: 290px; font-size: 14px; line-height: 1.5; color: var(--text-soft); }
+/* white card that holds the form */
+.auth-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 20px 12px;
+  box-shadow: 0 8px 24px rgba(20, 40, 80, 0.10);
+}
+#auth-screen h2 { margin: 0 0 4px; font-size: 22px; color: var(--text); }
+#auth-screen .muted { margin-bottom: 18px; }
+#auth-screen label { color: var(--text-soft); font-size: 13px; font-weight: 500; }
+.auth-error { color: var(--bad); font-size: 14px; min-height: 20px; margin: 0 0 8px; }
+/* "No account yet? Sign up": the question is quiet, so the big Log in / Sign up button above stays the main action */
 .link-btn {
   width: 100%;
   height: 44px;
-  margin-top: 8px;
+  margin-top: 12px;
   border: 0;
   background: none;
-  color: #1e40af;
-  font-size: 15px;
-  font-weight: 600;
+  color: #7b8a9c;                  /* lighter than the other gray text on purpose: this is the quiet line */
+  font-size: 13px;
+  font-weight: 400;
 }
+.link-btn span { color: var(--main); font-weight: 600; }
 
-h1 { margin: 0; font-size: 20px; color: #FFFFFF; }
+h1 { margin: 0; font-size: 20px; color: var(--main); }   /* blue, same as the active menu tab */
 h3 { margin: 16px 0 8px; }
 
 main {
@@ -76,10 +121,11 @@ main {
 /* ---------- CARDS AND ROWS ---------- */
 .card {
   background: white;
-  border: 1px solid #e3e8f0;
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 14px;
   margin-bottom: 10px;
+  box-shadow: var(--shadow);
 }
 
 .row {
@@ -105,7 +151,7 @@ input, select {
   width: 100%;
   height: 48px;                    /* big enough to tap easily */
   font-size: 16px;                 /* 16px stops iPhone from zooming in */
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--input-line);
   border-radius: 12px;
   padding: 0 12px;
   margin: 4px 0 12px;
@@ -118,78 +164,141 @@ input, select {
   height: 48px;
   border: 0;
   border-radius: 12px;
-  background: #1e40af;
+  background: var(--main);
   color: white;
   font-size: 16px;
   font-weight: 600;
   margin-top: 6px;
 }
-.light  { background: white; color: #1e40af; border: 1px solid #cbd5e1; }
-.green  { background: #16a34a; color: white; }
+.light  { background: white; color: var(--main); border: 1px solid var(--input-line); }
+.green  { background: var(--good); color: white; }
 
 /* two buttons side by side (Utang cards) */
 .btn-row { display: flex; gap: 10px; }
 .btn-row .btn { flex: 1; }
+.btn-row > div { flex: 1; }
+/* two equal columns for pop-up buttons: a lone button (Delete) is exactly as wide as Save */
+.btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-pair .btn { width: 100%; min-width: 0; }
 
 /* small round buttons beside the Daily Record inputs */
-.field-row { display: flex; gap: 6px; align-items: center; margin: 4px 0 0; }
-/* Both inputs get the same width: the full row minus room for TWO buttons (2 x 42px + 2 gaps of 6px = 96px).
+.field-row { display: flex; gap: 4px; align-items: center; margin: 4px 0 0; }
+/* Both inputs get the same width: the full row minus room for TWO buttons (2 x 38px + 2 gaps of 4px = 84px).
    So Opening (1 button) and Closing (2 buttons) inputs are equal; Opening just has empty space on the right. */
-.field-row input { flex: none; width: calc(100% - 96px); min-width: 0; margin: 0; padding: 0 8px; }
+.field-row input { flex: none; width: calc(100% - 84px); height: 40px; min-width: 0; margin: 0; padding: 0 8px; }
+/* hide the tiny up/down arrows some browsers add inside number inputs; they eat the space the numbers need */
+.list-table input::-webkit-outer-spin-button,
+.list-table input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.list-table input[type=number] { -moz-appearance: textfield; }
 .step-btn {
   flex: none;
-  width: 42px;
-  height: 48px;
-  border: 1px solid #cbd5e1;
+  width: 38px;
+  height: 40px;
+  border: 1px solid var(--input-line);
   border-radius: 12px;
   background: white;
-  color: #1e40af;
+  color: var(--main);
   font-size: 20px;
   padding: 0;
 }
-.step-btn.stock { background: #16a34a; border-color: #16a34a; color: white; }   /* green = add new stock */
-.danger { background: white; color: #b42318; border: 1px solid #f1c0bb; }
+.danger { background: var(--bad); color: white; }
 .small  { width: auto; height: 44px; padding: 0 14px; font-size: 14px; margin: 0; }
 
-/* round "+ Add" button that floats above the bottom menu */
+/* round "+" button that floats above the bottom menu (Add product / Add utang) */
 .fab {
   position: absolute;
   right: 16px;
   bottom: 84px;
-  width: auto;
-  height: 52px;
-  padding: 0 20px;
-  border-radius: 26px;
-  box-shadow: 0 6px 16px rgba(30, 64, 175, 0.3);
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  box-shadow: 0 6px 16px rgba(42, 91, 215, 0.3);
 }
 
 /* ---------- BIG NUMBER CARDS ---------- */
 .hero {
-  background: #1e3a8a;
-  color: white;
+  background: var(--tint);
+  border: 1px solid #bfd0f6;
+  color: var(--text);
   border-radius: 16px;
   padding: 16px;
   margin-bottom: 10px;
 }
 .hero strong, .owe strong { display: block; font-size: 34px; }
+.hero strong { color: var(--main-dark); }
 
 .owe { background: #fff4f2; border-color: #f1c0bb; }
-.owe strong, .red { color: #b42318; }
+.owe strong, .red { color: var(--bad); }
 
 /* ---------- SMALL THINGS ---------- */
-.muted { color: #5b6577; font-size: 13px; margin: 0; }
-.small-text { font-size: 12px; }                       /* a little smaller than .muted (13px) */
-.small-label { color: #5b6577; font-size: 12px; font-weight: 500; }   /* muted "Opening" / "Closing" */
-#page-daily > .muted { margin-bottom: 12px; }          /* space below the text under the date */
-.low   { color: #b54708; font-weight: 700; }
+.muted { color: var(--text-soft); font-size: 13px; margin: 0; }
+/* Daily: "Render previous stock" and "Save daily record" side by side, both small */
+.daily-actions { margin-bottom: 16px; }
+.daily-actions button { height: 36px; margin: 0; border-radius: 10px; font-size: 13px; font-weight: 500; }
+#daily-carry {
+  flex: 1;
+  border: 0;
+  background: var(--main);             /* the app's blue */
+  color: white;
+}
+/* Daily page as a table: one row per product */
+.list-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.list-table th {
+  text-align: left;
+  padding: 8px 6px;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+.list-table { font-variant-numeric: tabular-nums; }   /* every digit the same width, so numbers line up neatly */
+.list-table td { padding: 13px 6px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; font-size: 15px; line-height: 1.4; }
+.list-table tr:last-child td { border-bottom: 0; }
+.list-table th:first-child, .list-table td:first-child { padding-left: 12px; }
+.list-table th:last-child, .list-table td:last-child { padding-right: 12px; }
+.list-table .name-cell { word-break: break-word; font-size: 15px; font-weight: 500; }   /* medium, not bold: bold is kept for price and stock */
+.list-table .right { text-align: right; white-space: nowrap; }
+.list-table .cost { font-size: 14px; font-weight: 500; }   /* cost and profit: normal text color, a little smaller than price and stock */
+.list-table .key { font-weight: 600; font-size: 16px; }          /* price and stock: the most important numbers, biggest and boldest */
+/* stock number: same size, but softer than the price */
+.list-table .soft { color: var(--text-soft); font-weight: 500; }
+.list-table th.gap-left, .list-table td.gap-left { padding-left: 16px; }   /* space between cost/profit and price/stock */
+/* Daily table: the number columns are only as wide as their boxes, so the product name gets all the rest */
+.list-table .num-cell { width: 1%; white-space: nowrap; }
+.list-table .field-row { margin: 0; }
+.list-table .num-input { width: 44px; height: 40px; margin: 0; padding: 0 4px; text-align: center; border: 0; font-weight: 600; }
+.list-table .field-row input { width: 44px; padding: 0 4px; text-align: center; }
+/* Label and box side by side (Date on Daily, Search on Products), smaller so they don't take over the page */
+.inline-field { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.inline-field label { color: var(--text-soft); }
+.inline-field input { flex: 1; height: 40px; margin: 0; font-weight: 500; padding-right: 16px; }
+#page-products .inline-field { margin-bottom: 24px; }       /* a little space between the search row and the table */
+/* Profit: "From [date]" and "To [date]" side by side, each label level with its own box, a bit smaller */
+.profit-range { margin-bottom: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* minmax(0, ..) lets the boxes shrink to fit instead of spilling out */
+.profit-range .inline-field { gap: 8px; margin-bottom: 0; }
+.profit-range label { font-size: 13px; font-weight: 500; }
+.profit-range input { height: 36px; min-width: 0; font-size: 14px; padding: 0 8px; }
+#daily-date::-webkit-calendar-picker-indicator { margin: 0 6px 0 0; }
 .paid  { opacity: 0.6; }
-.empty { text-align: center; color: #5b6577; padding: 30px 0; }
+.empty { text-align: center; color: var(--text-soft); padding: 30px 0; }
 
 /* ---------- BOTTOM NAVIGATION ---------- */
 nav {
   display: flex;
   background: white;
-  border-top: 1px solid #e3e8f0;
+  border-top: 1px solid var(--line);
 }
 nav button {
   flex: 1;
@@ -197,10 +306,10 @@ nav button {
   background: none;
   padding: 8px 0;
   font-size: 12px;
-  color: #5b6577;
+  color: var(--text-soft);
 }
 nav button span { display: block; font-size: 22px; }
-nav button.active { color: #1e40af; font-weight: 700; }
+nav button.active { color: var(--main); font-weight: 700; }
 
 /* ---------- POP-UP FORMS AND MESSAGE ---------- */
 dialog {
@@ -210,13 +319,29 @@ dialog {
   max-width: 400px;
   padding: 20px;
 }
+/* the page behind a pop-up is dimmed and blurred */
+dialog::backdrop {
+  background: rgba(20, 40, 80, 0.35);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+/* labels inside pop-ups are quiet; what you type is what matters */
+dialog label, #page-fee label { color: var(--text-soft); font-size: 13px; font-weight: 500; }
+
+/* Product pop-up: tighter, so the product name is the main thing.
+   Name box stays tall (48px); price, cost and stock boxes are smaller (38px); buttons are 40px (never smaller than those boxes). */
+#product-dialog { padding: 16px; }
+#product-dialog h2 { margin: 0 0 8px; }
+#product-dialog input { height: 38px; margin: 3px 0 8px; padding: 0 10px; }
+#product-dialog #product-name { height: 48px; }
+#product-dialog .btn { height: 40px; margin-top: 4px; font-size: 15px; }
 
 #message {
   position: absolute;
   bottom: 84px;
   left: 16px;
   right: 16px;
-  background: #0f172a;
+  background: var(--text);
   color: white;
   padding: 12px;
   border-radius: 12px;

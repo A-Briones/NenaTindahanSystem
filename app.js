@@ -127,22 +127,26 @@ function renderProducts() {
     // skip products that don't match the search
     if (!p.name.toLowerCase().includes(search)) continue;
 
-    const lowStock = p.stock <= 5;   // 5 or less = "Low"
     html += `
-      <div class="card" onclick="openProduct(${p.id})">
-        <div class="row">
-          <b>${esc(p.name)}</b>
-          <b>${money(p.price)}</b>
-        </div>
-        <div class="row">
-          <span class="muted small-text">Cost ${money(p.cost)} · Profit ${money(p.price - p.cost)}</span>
-          <span class="small-text ${lowStock ? "low" : "muted"}">${p.stock} pcs${lowStock ? " · Low" : ""}</span>
-        </div>
-      </div>`;
+      <tr onclick="openProduct(${p.id})">
+        <td class="name-cell">${esc(p.name)}</td>
+        <td class="right cost">${money(p.cost)}<br>${money(p.price - p.cost)}</td>
+        <td class="right key gap-left">${money(p.price)}</td>
+        <td class="right key">${p.stock}</td>
+      </tr>`;
   }
 
   if (html === "") {
     html = `<p class="empty">No products yet.<br>Tap "+ Add product".</p>`;
+  } else {
+    // one table: Product / Cost + Profit (two lines) / Price / Stock. Tap a row to edit.
+    html = `
+      <table class="list-table">
+        <thead>
+          <tr><th>Product</th><th class="right">Cost<br>Profit</th><th class="right gap-left">Price</th><th class="right">Stock</th></tr>
+        </thead>
+        <tbody>${html}</tbody>
+      </table>`;
   }
   $("product-list").innerHTML = html;
 }
@@ -242,32 +246,69 @@ async function renderDaily() {
       closing = saved[p.id].closing;
     }
     html += `
-      <div class="card">
-        <b>${esc(p.name)}</b>
-        <div class="two">
-          <div>
-            <label class="small-label">Opening</label>
-            <div class="field-row">
-              <input id="open-${p.id}" type="number" inputmode="numeric" value="${opening}">
-              <button class="step-btn stock" onclick="addStock(${p.id})">+</button>
-            </div>
+      <tr>
+        <td class="name-cell">${esc(p.name)}</td>
+        <td class="num-cell">
+          <input class="num-input" id="open-${p.id}" type="number" inputmode="numeric" value="${opening}">
+        </td>
+        <td class="num-cell">
+          <div class="field-row">
+            <input class="num-input" id="close-${p.id}" type="number" inputmode="numeric" value="${closing}">
+            <button class="step-btn" onclick="changeClosing(${p.id}, -1)">−</button>
+            <button class="step-btn" onclick="changeClosing(${p.id}, 1)">+</button>
           </div>
-          <div>
-            <label class="small-label">Closing</label>
-            <div class="field-row">
-              <input id="close-${p.id}" type="number" inputmode="numeric" value="${closing}">
-              <button class="step-btn" onclick="changeClosing(${p.id}, -1)">−</button>
-              <button class="step-btn" onclick="changeClosing(${p.id}, 1)">+</button>
-            </div>
-          </div>
-        </div>
-      </div>`;
+        </td>
+      </tr>`;
   }
 
   if (html === "") {
     html = `<p class="empty">Add products first (Products page).</p>`;
+  } else {
+    // one table: the Product / Opening / Closing labels are the header row
+    html = `
+      <table class="list-table">
+        <thead>
+          <tr><th>Product</th><th>Opening</th><th>Closing</th></tr>
+        </thead>
+        <tbody>${html}</tbody>
+      </table>`;
   }
   $("daily-list").innerHTML = html;
+}
+
+// The "Use last closing as opening" button below the date.
+// For each product it finds the most recent closing BEFORE the chosen date
+// and puts that number in the Opening box. Nothing is saved until "Save daily record".
+async function useLastClosing() {
+  const date = $("daily-date").value;
+  if (date === "") {
+    alert("Please choose a date.");
+    return;
+  }
+
+  // newest records first, so the first one we meet for a product is its last closing
+  const result = await db.from("daily_records").select("product_id, closing").lt("date", date).order("date", { ascending: false });
+  if (failed(result.error)) return;
+
+  const last = {};
+  for (const r of result.data) {
+    if (last[r.product_id] === undefined) last[r.product_id] = r.closing;
+  }
+
+  let count = 0;
+  for (const p of data.products) {
+    const input = $("open-" + p.id);
+    if (input && last[p.id] !== undefined) {
+      input.value = last[p.id];
+      count++;
+    }
+  }
+
+  if (count === 0) {
+    showMessage("No earlier record found");
+  } else {
+    showMessage("Opening filled from last closing");
+  }
 }
 
 // The − and + buttons beside the Closing input. amount is -1 or +1.
@@ -276,40 +317,6 @@ function changeClosing(id, amount) {
   let value = Number(input.value) + amount;
   if (value < 0) value = 0;          // never go below zero
   input.value = value;
-}
-
-// The green "+" button beside the Opening input: add new stock that arrived.
-// Opening AND closing both go up by the same amount, so the pieces sold stay correct.
-async function addStock(id) {
-  const p = data.products.find(function (item) { return item.id === id; });
-  const answer = prompt("How many pieces of " + p.name + " to add?");
-
-  // Cancel (null) or empty = do nothing
-  if (answer === null || answer.trim() === "") return;
-
-  // Only whole numbers 1 or higher are allowed. /^\d+$/ means "digits only":
-  // letters, symbols, spaces, decimals and minus signs all fail this test.
-  if (!/^\d+$/.test(answer.trim()) || Number(answer) <= 0) {
-    alert("Please type numbers only (example: 12).");
-    return;
-  }
-
-  const amount = Number(answer);
-  const date = $("daily-date").value || today();
-
-  // 1. Supabase does the saving. The add_stock function (see schema.sql) raises the
-  //    product's stock, and raises that day's opening and closing if a record exists.
-  const result = await db.rpc("add_stock", { p_product: id, p_date: date, p_amount: amount });
-  if (failed(result.error)) return;
-
-  // 2. update what is on the screen
-  $("open-" + id).value = Number($("open-" + id).value) + amount;
-  $("close-" + id).value = Number($("close-" + id).value) + amount;
-
-  // 3. update the product in memory too
-  p.stock += amount;
-
-  showMessage("Added " + amount + " pcs to " + p.name);
 }
 
 async function saveDaily() {
@@ -366,13 +373,29 @@ async function addFee() {
   showMessage("Record saved");
 }
 
-async function deleteFee(id) {
+// Tap a record in "Today's records" to open its pop-up. Delete lives there, away from the list.
+let feeRecords = [];            // today's records, kept so the pop-up can show the one you tapped
+let editingFeeId = null;
+
+function openFee(id) {
+  const f = feeRecords.find(function (item) { return item.id === id; });
+  editingFeeId = id;
+  $("fee-dialog-info").innerHTML =
+    `<div class="row"><span class="muted">Service</span><b>${esc(f.type)}</b></div>` +
+    `<div class="row"><span class="muted">Amount</span><b>${money(f.amount)}</b></div>` +
+    `<div class="row"><span class="muted">Fee earned</span><b>${money(f.fee)}</b></div>`;
+  $("fee-dialog").showModal();
+}
+
+async function deleteFee() {
   if (!confirm("Delete this record?")) return;
 
-  const result = await db.from("fees").delete().eq("id", id);
+  const result = await db.from("fees").delete().eq("id", editingFeeId);
   if (failed(result.error)) return;
 
+  closeDialog("fee-dialog");
   renderFees();
+  showMessage("Record deleted");
 }
 
 async function renderFees() {
@@ -380,18 +403,16 @@ async function renderFees() {
   const result = await db.from("fees").select("*").eq("date", today()).order("id");
   if (failed(result.error)) return;
 
+  feeRecords = result.data;
   let total = 0;
   let html = "";
 
   for (const f of result.data) {
     total += f.fee;
     html += `
-      <div class="card row">
+      <div class="card row" onclick="openFee(${f.id})">
         <div><b>${esc(f.type)}</b><br><span class="muted">${money(f.amount)}</span></div>
-        <div>
-          <b>+${money(f.fee)}</b>
-          <button class="btn danger small" onclick="deleteFee(${f.id})">Delete</button>
-        </div>
+        <b>+${money(f.fee)}</b>
       </div>`;
   }
 
@@ -495,15 +516,12 @@ function openUtang(id) {
     $("utang-amount").value = u.amount;
     $("utang-date").value = u.date;
     $("utang-delete").classList.remove("hidden");
-    // only show "Mark as paid" if it is not paid yet
-    $("utang-paid").classList.toggle("hidden", u.paid);
   } else {
     $("utang-dialog-title").textContent = "Add utang";
     $("utang-name").value = "";
     $("utang-amount").value = "";
     $("utang-date").value = today();
     $("utang-delete").classList.add("hidden");
-    $("utang-paid").classList.add("hidden");
   }
   $("utang-dialog").showModal();
 }
@@ -541,11 +559,6 @@ async function markPaid(id) {
   showMessage("Marked as paid");
 }
 
-async function markPaidFromDialog() {
-  await markPaid(editingUtangId);
-  closeDialog("utang-dialog");
-}
-
 async function deleteUtang() {
   if (!confirm("Delete this record?")) return;
 
@@ -580,7 +593,8 @@ function switchAuthMode() {
   $("auth-title").textContent = isLogin ? "Log in" : "Sign up";
   $("auth-subtitle").textContent = isLogin ? "Welcome back to your store." : "Create your store account.";
   $("auth-submit").textContent = isLogin ? "Log in" : "Sign up";
-  $("auth-switch").textContent = isLogin ? "No account yet? Sign up" : "Already have an account? Log in";
+  // the question is quiet gray text, only the action word (Sign up / Log in) is blue (see .link-btn in style.css)
+  $("auth-switch").innerHTML = isLogin ? "No account yet? <span>Sign up</span>" : "Already have an account? <span>Log in</span>";
   setAuthError("");
 }
 
@@ -655,12 +669,12 @@ async function logout() {
 // =====================================================
 //  START THE APP
 // =====================================================
-// Runs when someone is logged in: loads their data and opens the Products page
+// Runs when someone is logged in: loads their data and opens the Daily page
 async function enterApp() {
   showAuth(false);
   await loadProducts();
   setRange("today");          // fills the profit dates with today
-  showPage("products");       // open the Products page first
+  showPage("daily");          // open the Daily page first
 }
 
 async function startApp() {

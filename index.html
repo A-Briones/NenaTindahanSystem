@@ -15,42 +15,60 @@
 
   <!-- ========== LOG IN / SIGN UP SCREEN (covers the app until you are logged in) ========== -->
   <section id="auth-screen">
-    <h2 id="auth-title">Log in</h2>
-    <p class="muted" id="auth-subtitle">Welcome back to your store.</p>
+    <div class="auth-brand">
+      <img class="auth-logo" src="logo.svg" alt="Nena Tindahan logo">
+      <div class="auth-name">Nena Tindahan</div>
+      <p class="auth-tagline">Your sari-sari store in one place: products, daily records, fees, profit and utang.</p>
+    </div>
 
-    <label>Username</label>
-    <input id="auth-username" type="text" autocomplete="username" autocapitalize="none" placeholder="Example: juan_store">
-    <label>Password</label>
-    <input id="auth-password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+    <div class="auth-card">
+      <h2 id="auth-title">Log in</h2>
+      <p class="muted" id="auth-subtitle">Welcome back to your store.</p>
 
-    <p id="auth-error" class="auth-error"></p>
+      <label>Username</label>
+      <input id="auth-username" type="text" autocomplete="username" autocapitalize="none" placeholder="Example: juan_store">
+      <label>Password</label>
+      <input id="auth-password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
 
-    <button class="btn" id="auth-submit" onclick="submitAuth()">Log in</button>
-    <button class="link-btn" id="auth-switch" onclick="switchAuthMode()">No account yet? Sign up</button>
+      <p id="auth-error" class="auth-error"></p>
+
+      <button class="btn" id="auth-submit" onclick="submitAuth()">Log in</button>
+      <button class="link-btn" id="auth-switch" onclick="switchAuthMode()">No account yet? <span>Sign up</span></button>
+    </div>
   </section>
 
   <!-- TOP HEADER: the title changes for each page -->
   <header>
-    <h1 id="page-title">Products</h1>
+    <div class="brand">
+      <img class="logo" src="logo.svg" alt="Nena Tindahan">
+      <h1 id="page-title">Daily Record</h1>
+    </div>
     <button class="logout" onclick="logout()">Log out</button>
   </header>
 
   <main>
 
     <!-- ========== PAGE 1: PRODUCTS ========== -->
-    <section id="page-products" class="page">
-      <input id="search" type="search" placeholder="Search products" oninput="renderProducts()">
+    <section id="page-products" class="page hidden">
+      <div class="inline-field">
+        <label for="search">Search</label>
+        <input id="search" type="search" placeholder="Product name" oninput="renderProducts()">
+      </div>
       <div id="product-list"></div>
-      <button class="btn fab" onclick="openProduct()">+ Add product</button>
+      <button class="btn fab" onclick="openProduct()" aria-label="Add product">+</button>
     </section>
 
     <!-- ========== PAGE 2: DAILY RECORD ========== -->
-    <section id="page-daily" class="page hidden">
-      <label>Date</label>
-      <input id="daily-date" type="date" onchange="renderDaily()">
-      <p class="muted">Opening = your stock from the last save. Type the closing count at the end of the day.</p>
+    <section id="page-daily" class="page">
+      <div class="inline-field">
+        <label for="daily-date">Date</label>
+        <input id="daily-date" type="date" onchange="renderDaily()">
+      </div>
+      <div class="btn-row daily-actions">
+        <button id="daily-carry" onclick="useLastClosing()">Render previous stock</button>
+        <button class="btn green" onclick="saveDaily()">Save daily record</button>
+      </div>
       <div id="daily-list"></div>
-      <button class="btn" onclick="saveDaily()">Save daily record</button>
     </section>
 
     <!-- ========== PAGE 3: FEE / SERVICES ========== -->
@@ -65,11 +83,17 @@
           <option>Load</option>
           <option>Other</option>
         </select>
-        <label>Amount (₱)</label>
-        <input id="fee-amount" type="number" inputmode="decimal" placeholder="0">
-        <label>Fee you earned (₱)</label>
-        <input id="fee-fee" type="number" inputmode="decimal" placeholder="0">
-        <button class="btn" onclick="addFee()">Save record</button>
+        <div class="two">
+          <div>
+            <label>Amount (₱)</label>
+            <input id="fee-amount" type="number" inputmode="decimal" placeholder="0">
+          </div>
+          <div>
+            <label>Fee you earned (₱)</label>
+            <input id="fee-fee" type="number" inputmode="decimal" placeholder="0">
+          </div>
+        </div>
+        <button class="btn green" onclick="addFee()">Save record</button>
       </div>
 
       <h3>Today's records</h3>
@@ -84,9 +108,9 @@
         <button class="btn light small" onclick="setRange('month')">This month</button>
       </div>
 
-      <div class="two">
-        <div><label>From</label><input id="profit-from" type="date" onchange="renderProfit()"></div>
-        <div><label>To</label><input id="profit-to" type="date" onchange="renderProfit()"></div>
+      <div class="two profit-range">
+        <div class="inline-field"><label for="profit-from">From</label><input id="profit-from" type="date" onchange="renderProfit()"></div>
+        <div class="inline-field"><label for="profit-to">To</label><input id="profit-to" type="date" onchange="renderProfit()"></div>
       </div>
 
       <div class="hero">Profit <strong id="profit-total">₱0</strong></div>
@@ -102,7 +126,7 @@
     <section id="page-utang" class="page hidden">
       <div class="card owe">Total unpaid <strong id="utang-total">₱0</strong></div>
       <div id="utang-list"></div>
-      <button class="btn fab" onclick="openUtang()">+ Add utang</button>
+      <button class="btn fab" onclick="openUtang()" aria-label="Add utang">+</button>
     </section>
 
   </main>
@@ -125,15 +149,41 @@
   <h2 id="product-dialog-title">Add product</h2>
   <label>Product name</label>
   <input id="product-name" type="text">
-  <label>Selling price (₱)</label>
-  <input id="product-price" type="number" inputmode="decimal">
-  <label>Cost price (₱)</label>
-  <input id="product-cost" type="number" inputmode="decimal">
-  <label>Stock (pieces)</label>
-  <input id="product-stock" type="number" inputmode="numeric">
-  <button class="btn" onclick="saveProduct()">Save product</button>
-  <button class="btn danger" id="product-delete" onclick="deleteProduct()">Delete product</button>
-  <button class="btn light" onclick="closeDialog('product-dialog')">Cancel</button>
+  <div class="two">
+    <div>
+      <label>Selling price (₱)</label>
+      <input id="product-price" type="number" inputmode="decimal">
+    </div>
+    <div>
+      <label>Cost price (₱)</label>
+      <input id="product-cost" type="number" inputmode="decimal">
+    </div>
+  </div>
+  <div class="two">
+    <div>
+      <label>Stock (pieces)</label>
+      <input id="product-stock" type="number" inputmode="numeric">
+    </div>
+  </div>
+  <div class="btn-pair">
+    <button class="btn" onclick="saveProduct()">Save product</button>
+    <button class="btn light" onclick="closeDialog('product-dialog')">Cancel</button>
+  </div>
+  <!-- Delete (edit mode only) sits under Save, same size as the Save button -->
+  <div class="btn-pair">
+    <button class="btn danger" id="product-delete" onclick="deleteProduct()">Delete product</button>
+    <div></div>
+  </div>
+</dialog>
+
+<!-- ========== POP-UP: FEE RECORD (opens when you tap a record) ========== -->
+<dialog id="fee-dialog">
+  <h2>Fee record</h2>
+  <div id="fee-dialog-info"></div>
+  <div class="btn-pair">
+    <button class="btn danger" onclick="deleteFee()">Delete record</button>
+    <button class="btn light" autofocus onclick="closeDialog('fee-dialog')">Cancel</button>
+  </div>
 </dialog>
 
 <!-- ========== POP-UP: ADD / EDIT UTANG ========== -->
@@ -145,10 +195,15 @@
   <input id="utang-amount" type="number" inputmode="decimal">
   <label>Date</label>
   <input id="utang-date" type="date">
-  <button class="btn" onclick="saveUtang()">Save</button>
-  <button class="btn light" id="utang-paid" onclick="markPaidFromDialog()">Mark as paid</button>
-  <button class="btn danger" id="utang-delete" onclick="deleteUtang()">Delete record</button>
-  <button class="btn light" onclick="closeDialog('utang-dialog')">Cancel</button>
+  <div class="btn-pair">
+    <button class="btn" onclick="saveUtang()">Save</button>
+    <button class="btn light" onclick="closeDialog('utang-dialog')">Cancel</button>
+  </div>
+  <!-- Delete (edit mode only) sits under Save, same size as the Save button -->
+  <div class="btn-pair">
+    <button class="btn danger" id="utang-delete" onclick="deleteUtang()">Delete record</button>
+    <div></div>
+  </div>
 </dialog>
 
 <!-- Supabase library (needed for log in / sign up) -->
