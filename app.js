@@ -129,20 +129,26 @@ function renderProducts() {
 
     const lowStock = p.stock <= 5;   // 5 or less = "Low"
     html += `
-      <div class="card" onclick="openProduct(${p.id})">
-        <div class="row">
-          <b>${esc(p.name)}</b>
-          <b>${money(p.price)}</b>
-        </div>
-        <div class="row">
-          <span class="muted small-text">Cost ${money(p.cost)} · Profit ${money(p.price - p.cost)}</span>
-          <span class="small-text ${lowStock ? "low" : "muted"}">${p.stock} pcs${lowStock ? " · Low" : ""}</span>
-        </div>
-      </div>`;
+      <tr onclick="openProduct(${p.id})">
+        <td class="name-cell"><b>${esc(p.name)}</b></td>
+        <td class="right">${money(p.price)}</td>
+        <td class="right muted">${money(p.cost)}</td>
+        <td class="right muted">${money(p.price - p.cost)}</td>
+        <td class="right ${lowStock ? "low" : ""}">${p.stock}${lowStock ? "<br><span class='small-text'>Low</span>" : ""}</td>
+      </tr>`;
   }
 
   if (html === "") {
     html = `<p class="empty">No products yet.<br>Tap "+ Add product".</p>`;
+  } else {
+    // one table: Product / Price / Cost / Profit / Stock. Tap a row to edit.
+    html = `
+      <table class="list-table">
+        <thead>
+          <tr><th>Product</th><th class="right">Price</th><th class="right">Cost</th><th class="right">Profit</th><th class="right">Stock</th></tr>
+        </thead>
+        <tbody>${html}</tbody>
+      </table>`;
   }
   $("product-list").innerHTML = html;
 }
@@ -244,15 +250,12 @@ async function renderDaily() {
     html += `
       <tr>
         <td class="name-cell"><b>${esc(p.name)}</b></td>
-        <td>
-          <div class="field-row">
-            <input id="open-${p.id}" type="number" inputmode="numeric" value="${opening}">
-            <button class="step-btn stock" onclick="addStock(${p.id})">+</button>
-          </div>
+        <td class="num-cell">
+          <input class="num-input" id="open-${p.id}" type="number" inputmode="numeric" value="${opening}">
         </td>
-        <td>
+        <td class="num-cell">
           <div class="field-row">
-            <input id="close-${p.id}" type="number" inputmode="numeric" value="${closing}">
+            <input class="num-input" id="close-${p.id}" type="number" inputmode="numeric" value="${closing}">
             <button class="step-btn" onclick="changeClosing(${p.id}, -1)">−</button>
             <button class="step-btn" onclick="changeClosing(${p.id}, 1)">+</button>
           </div>
@@ -265,7 +268,7 @@ async function renderDaily() {
   } else {
     // one table: the Product / Opening / Closing labels are the header row
     html = `
-      <table class="daily-table">
+      <table class="list-table">
         <thead>
           <tr><th>Product</th><th>Opening</th><th>Closing</th></tr>
         </thead>
@@ -316,40 +319,6 @@ function changeClosing(id, amount) {
   let value = Number(input.value) + amount;
   if (value < 0) value = 0;          // never go below zero
   input.value = value;
-}
-
-// The green "+" button beside the Opening input: add new stock that arrived.
-// Opening AND closing both go up by the same amount, so the pieces sold stay correct.
-async function addStock(id) {
-  const p = data.products.find(function (item) { return item.id === id; });
-  const answer = prompt("How many pieces of " + p.name + " to add?");
-
-  // Cancel (null) or empty = do nothing
-  if (answer === null || answer.trim() === "") return;
-
-  // Only whole numbers 1 or higher are allowed. /^\d+$/ means "digits only":
-  // letters, symbols, spaces, decimals and minus signs all fail this test.
-  if (!/^\d+$/.test(answer.trim()) || Number(answer) <= 0) {
-    alert("Please type numbers only (example: 12).");
-    return;
-  }
-
-  const amount = Number(answer);
-  const date = $("daily-date").value || today();
-
-  // 1. Supabase does the saving. The add_stock function (see schema.sql) raises the
-  //    product's stock, and raises that day's opening and closing if a record exists.
-  const result = await db.rpc("add_stock", { p_product: id, p_date: date, p_amount: amount });
-  if (failed(result.error)) return;
-
-  // 2. update what is on the screen
-  $("open-" + id).value = Number($("open-" + id).value) + amount;
-  $("close-" + id).value = Number($("close-" + id).value) + amount;
-
-  // 3. update the product in memory too
-  p.stock += amount;
-
-  showMessage("Added " + amount + " pcs to " + p.name);
 }
 
 async function saveDaily() {
