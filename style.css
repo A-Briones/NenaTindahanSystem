@@ -7,7 +7,11 @@
 body {
   margin: 0;
   background: #dde3ee;            /* gray area around the app on desktop */
+  color: #334155;                 /* soft dark gray-blue instead of pure black */
 }
+
+/* inputs and pop-ups don't copy the page's text color by themselves */
+input, select, dialog { color: #334155; }
 
 /* The app stays phone-sized and centered, even on a big screen */
 #app {
