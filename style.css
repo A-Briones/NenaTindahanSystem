@@ -71,16 +71,18 @@ header {
 #auth-screen h2 { margin: 0 0 4px; font-size: 26px; color: var(--text); }
 #auth-screen .muted { margin-bottom: 24px; }
 .auth-error { color: var(--bad); font-size: 14px; min-height: 20px; margin: 0 0 8px; }
+/* "No account yet? Sign up": the question is quiet, so the big Log in / Sign up button above stays the main action */
 .link-btn {
   width: 100%;
   height: 44px;
-  margin-top: 8px;
+  margin-top: 12px;
   border: 0;
   background: none;
-  color: var(--main);
-  font-size: 15px;
-  font-weight: 600;
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 400;
 }
+.link-btn span { color: var(--main); font-weight: 600; }
 
 h1 { margin: 0; font-size: 20px; color: var(--main); }   /* blue, same as the active menu tab */
 h3 { margin: 16px 0 8px; }

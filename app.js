@@ -588,7 +588,8 @@ function switchAuthMode() {
   $("auth-title").textContent = isLogin ? "Log in" : "Sign up";
   $("auth-subtitle").textContent = isLogin ? "Welcome back to your store." : "Create your store account.";
   $("auth-submit").textContent = isLogin ? "Log in" : "Sign up";
-  $("auth-switch").textContent = isLogin ? "No account yet? Sign up" : "Already have an account? Log in";
+  // the question is quiet gray text, only the action word (Sign up / Log in) is blue (see .link-btn in style.css)
+  $("auth-switch").innerHTML = isLogin ? "No account yet? <span>Sign up</span>" : "Already have an account? <span>Log in</span>";
   setAuthError("");
 }
 
