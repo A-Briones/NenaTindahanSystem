@@ -15,23 +15,34 @@
 
   <!-- ========== LOG IN / SIGN UP SCREEN (covers the app until you are logged in) ========== -->
   <section id="auth-screen">
-    <h2 id="auth-title">Log in</h2>
-    <p class="muted" id="auth-subtitle">Welcome back to your store.</p>
+    <div class="auth-brand">
+      <img class="auth-logo" src="logo.svg" alt="Nena Tindahan logo">
+      <div class="auth-name">Nena Tindahan</div>
+      <p class="auth-tagline">Your sari-sari store in one place: products, daily records, fees, profit and utang.</p>
+    </div>
 
-    <label>Username</label>
-    <input id="auth-username" type="text" autocomplete="username" autocapitalize="none" placeholder="Example: juan_store">
-    <label>Password</label>
-    <input id="auth-password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+    <div class="auth-card">
+      <h2 id="auth-title">Log in</h2>
+      <p class="muted" id="auth-subtitle">Welcome back to your store.</p>
 
-    <p id="auth-error" class="auth-error"></p>
+      <label>Username</label>
+      <input id="auth-username" type="text" autocomplete="username" autocapitalize="none" placeholder="Example: juan_store">
+      <label>Password</label>
+      <input id="auth-password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
 
-    <button class="btn" id="auth-submit" onclick="submitAuth()">Log in</button>
-    <button class="link-btn" id="auth-switch" onclick="switchAuthMode()">No account yet? <span>Sign up</span></button>
+      <p id="auth-error" class="auth-error"></p>
+
+      <button class="btn" id="auth-submit" onclick="submitAuth()">Log in</button>
+      <button class="link-btn" id="auth-switch" onclick="switchAuthMode()">No account yet? <span>Sign up</span></button>
+    </div>
   </section>
 
   <!-- TOP HEADER: the title changes for each page -->
   <header>
-    <h1 id="page-title">Daily Record</h1>
+    <div class="brand">
+      <img class="logo" src="logo.svg" alt="Nena Tindahan">
+      <h1 id="page-title">Daily Record</h1>
+    </div>
     <button class="logout" onclick="logout()">Log out</button>
   </header>
 

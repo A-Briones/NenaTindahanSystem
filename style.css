@@ -40,6 +40,10 @@ input, select, dialog { color: var(--text); }
   position: relative;
 }
 
+/* logo + page title on the left of the header */
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { width: 32px; height: 32px; border-radius: 8px; }
+
 header {
   background: white;
   border-bottom: 1px solid var(--line);
@@ -64,12 +68,31 @@ header {
   position: absolute;              /* sits on top of the whole app */
   inset: 0;
   z-index: 20;
-  background: var(--bg);
-  padding: 56px 24px;
+  background: linear-gradient(180deg, #d3e0fb 0%, var(--bg) 60%);   /* soft blue fading into the page color */
+  padding: 40px 20px 32px;
   overflow-y: auto;
 }
-#auth-screen h2 { margin: 0 0 4px; font-size: 26px; color: var(--text); }
-#auth-screen .muted { margin-bottom: 24px; }
+/* the logo and the shop name, centered above the form */
+.auth-brand { text-align: center; margin-bottom: 24px; }
+.auth-logo {
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  box-shadow: 0 10px 24px rgba(42, 91, 215, 0.28);
+}
+.auth-name { margin: 16px 0 6px; font-size: 30px; font-weight: 700; letter-spacing: -0.5px; color: var(--main-dark); }
+.auth-tagline { margin: 0 auto; max-width: 290px; font-size: 14px; line-height: 1.5; color: var(--text-soft); }
+/* white card that holds the form */
+.auth-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 20px 12px;
+  box-shadow: 0 8px 24px rgba(20, 40, 80, 0.10);
+}
+#auth-screen h2 { margin: 0 0 4px; font-size: 22px; color: var(--text); }
+#auth-screen .muted { margin-bottom: 18px; }
+#auth-screen label { color: var(--text-soft); font-size: 13px; font-weight: 500; }
 .auth-error { color: var(--bad); font-size: 14px; min-height: 20px; margin: 0 0 8px; }
 /* "No account yet? Sign up": the question is quiet, so the big Log in / Sign up button above stays the main action */
 .link-btn {
