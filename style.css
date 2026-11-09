@@ -11,7 +11,6 @@
   --input-line: #bfcbda;    /* borders of inputs and small buttons */
   --shadow: 0 1px 3px rgba(20, 40, 80, 0.10);   /* tiny shadow that lifts cards and tables off the page */
   --good: #15803d;          /* green: save / mark as paid */
-  --warn: #b45309;          /* "Low" stock */
   --bad: #b42318;           /* unpaid / delete */
 }
 
@@ -176,7 +175,7 @@ input, select {
   font-size: 20px;
   padding: 0;
 }
-.danger { background: white; color: var(--bad); border: 1px solid #f1c0bb; }
+.danger { background: var(--bad); color: white; }
 .small  { width: auto; height: 44px; padding: 0 14px; font-size: 14px; margin: 0; }
 
 /* round "+" button that floats above the bottom menu (Add product / Add utang) */
@@ -211,7 +210,6 @@ input, select {
 
 /* ---------- SMALL THINGS ---------- */
 .muted { color: var(--text-soft); font-size: 13px; margin: 0; }
-.small-text { font-size: 12px; }                       /* a little smaller than .muted (13px) */
 /* Daily: "Render previous stock" and "Save daily record" side by side, both small */
 .daily-actions { margin-bottom: 16px; }
 .daily-actions button { height: 36px; margin: 0; border-radius: 10px; font-size: 13px; font-weight: 500; }
@@ -261,7 +259,6 @@ input, select {
 .inline-field label { color: var(--text-soft); }
 .inline-field input { flex: 1; height: 40px; margin: 0; font-weight: 500; padding-right: 16px; }
 #daily-date::-webkit-calendar-picker-indicator { margin: 0 6px 0 0; }
-.low   { color: var(--warn); font-weight: 700; }
 .paid  { opacity: 0.6; }
 .empty { text-align: center; color: var(--text-soft); padding: 30px 0; }
 
@@ -297,7 +294,15 @@ dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 /* labels inside pop-ups are quiet; what you type is what matters */
-dialog label { color: var(--text-soft); font-size: 13px; font-weight: 500; }
+dialog label, #page-fee label { color: var(--text-soft); font-size: 13px; font-weight: 500; }
+
+/* Product pop-up: tighter, so the product name is the main thing.
+   Name box stays tall (48px); price, cost and stock boxes are smaller (38px); buttons are 40px (never smaller than those boxes). */
+#product-dialog { padding: 16px; }
+#product-dialog h2 { margin: 0 0 8px; }
+#product-dialog input { height: 38px; margin: 3px 0 8px; padding: 0 10px; }
+#product-dialog #product-name { height: 48px; }
+#product-dialog .btn { height: 40px; margin-top: 4px; font-size: 15px; }
 
 #message {
   position: absolute;

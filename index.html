@@ -82,7 +82,7 @@
             <input id="fee-fee" type="number" inputmode="decimal" placeholder="0">
           </div>
         </div>
-        <button class="btn" onclick="addFee()">Save record</button>
+        <button class="btn green" onclick="addFee()">Save record</button>
       </div>
 
       <h3>Today's records</h3>
@@ -158,10 +158,10 @@
     <button class="btn" onclick="saveProduct()">Save product</button>
     <button class="btn light" onclick="closeDialog('product-dialog')">Cancel</button>
   </div>
-  <!-- Delete (edit mode only) sits under Cancel, same size as the Save button -->
+  <!-- Delete (edit mode only) sits under Save, same size as the Save button -->
   <div class="btn-row">
-    <div></div>
     <button class="btn danger" id="product-delete" onclick="deleteProduct()">Delete product</button>
+    <div></div>
   </div>
 </dialog>
 
@@ -178,10 +178,10 @@
     <button class="btn" onclick="saveUtang()">Save</button>
     <button class="btn light" onclick="closeDialog('utang-dialog')">Cancel</button>
   </div>
-  <!-- edit mode only -->
+  <!-- Delete (edit mode only) sits under Save, same size as the Save button -->
   <div class="btn-row">
-    <button class="btn green" id="utang-paid" onclick="markPaidFromDialog()">Mark as paid</button>
     <button class="btn danger" id="utang-delete" onclick="deleteUtang()">Delete record</button>
+    <div></div>
   </div>
 </dialog>
 

@@ -127,13 +127,12 @@ function renderProducts() {
     // skip products that don't match the search
     if (!p.name.toLowerCase().includes(search)) continue;
 
-    const lowStock = p.stock <= 5;   // 5 or less = "Low"
     html += `
       <tr onclick="openProduct(${p.id})">
         <td class="name-cell">${esc(p.name)}</td>
         <td class="right muted">${money(p.cost)}<br>${money(p.price - p.cost)}</td>
         <td class="right key gap-left">${money(p.price)}</td>
-        <td class="right key ${lowStock ? "low" : "soft"}">${p.stock}${lowStock ? "<br><span class='small-text'>Low</span>" : ""}</td>
+        <td class="right key soft">${p.stock}</td>
       </tr>`;
   }
 
@@ -503,15 +502,12 @@ function openUtang(id) {
     $("utang-amount").value = u.amount;
     $("utang-date").value = u.date;
     $("utang-delete").classList.remove("hidden");
-    // only show "Mark as paid" if it is not paid yet
-    $("utang-paid").classList.toggle("hidden", u.paid);
   } else {
     $("utang-dialog-title").textContent = "Add utang";
     $("utang-name").value = "";
     $("utang-amount").value = "";
     $("utang-date").value = today();
     $("utang-delete").classList.add("hidden");
-    $("utang-paid").classList.add("hidden");
   }
   $("utang-dialog").showModal();
 }
@@ -547,11 +543,6 @@ async function markPaid(id) {
 
   renderUtang();
   showMessage("Marked as paid");
-}
-
-async function markPaidFromDialog() {
-  await markPaid(editingUtangId);
-  closeDialog("utang-dialog");
 }
 
 async function deleteUtang() {
