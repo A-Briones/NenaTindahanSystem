@@ -131,10 +131,10 @@ function renderProducts() {
     html += `
       <tr onclick="openProduct(${p.id})">
         <td class="name-cell"><b>${esc(p.name)}</b></td>
-        <td class="right">${money(p.price)}</td>
         <td class="right muted">${money(p.cost)}</td>
         <td class="right muted">${money(p.price - p.cost)}</td>
-        <td class="right ${lowStock ? "low" : ""}">${p.stock}${lowStock ? "<br><span class='small-text'>Low</span>" : ""}</td>
+        <td class="right key gap-left">${money(p.price)}</td>
+        <td class="right key ${lowStock ? "low" : ""}">${p.stock}${lowStock ? "<br><span class='small-text'>Low</span>" : ""}</td>
       </tr>`;
   }
 
@@ -145,7 +145,7 @@ function renderProducts() {
     html = `
       <table class="list-table">
         <thead>
-          <tr><th>Product</th><th class="right">Price</th><th class="right">Cost</th><th class="right">Profit</th><th class="right">Stock</th></tr>
+          <tr><th>Product</th><th class="right">Cost</th><th class="right">Profit</th><th class="right gap-left">Price</th><th class="right">Stock</th></tr>
         </thead>
         <tbody>${html}</tbody>
       </table>`;

@@ -219,10 +219,12 @@ input, select {
 .list-table .name-cell { word-break: break-word; font-size: 14px; }
 .list-table .right { text-align: right; white-space: nowrap; }
 .list-table .muted { font-size: 13px; }
+.list-table .key { font-weight: 700; font-size: 14px; }          /* price and stock are the important numbers */
+.list-table th.gap-left, .list-table td.gap-left { padding-left: 16px; }   /* space between cost/profit and price/stock */
 /* Daily table: the number columns are only as wide as their boxes, so the product name gets all the rest */
 .list-table .num-cell { width: 1%; white-space: nowrap; }
 .list-table .field-row { margin: 0; }
-.list-table .num-input { width: 44px; height: 40px; margin: 0; padding: 0 4px; text-align: center; }
+.list-table .num-input { width: 44px; height: 40px; margin: 0; padding: 0 4px; text-align: center; border: 0; }
 .list-table .field-row input { width: 44px; padding: 0 4px; text-align: center; }
 /* keep the date's calendar arrow away from the right edge */
 #daily-date { padding-right: 16px; }
