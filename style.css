@@ -1,3 +1,17 @@
+/* ---------- COLORS (change them here, everything else follows) ---------- */
+:root {
+  --main: #0f766e;          /* teal: header, buttons, active things */
+  --main-dark: #115e59;     /* darker teal: big number card */
+  --bg: #f4f8f7;            /* page background */
+  --text: #26373a;          /* main text: names, prices, stock, numbers */
+  --text-soft: #5f7377;     /* secondary text: labels, cost, profit */
+  --line: #dde8e6;          /* card and table borders */
+  --line-soft: #ebf1f0;     /* thin lines between table rows */
+  --input-line: #c5d3d1;    /* borders of inputs and small buttons */
+  --warn: #b45309;          /* "Low" stock */
+  --bad: #b42318;           /* unpaid / delete */
+}
+
 /* ---------- BASIC SETUP ---------- */
 * {
   box-sizing: border-box;
@@ -6,28 +20,27 @@
 
 body {
   margin: 0;
-  background: #dde3ee;            /* gray area around the app on desktop */
-  color: #334155;                 /* soft dark gray-blue instead of pure black */
+  background: #dfe8e6;            /* gray area around the app on desktop */
+  color: var(--text);                 /* soft dark gray-blue instead of pure black */
 }
 
 /* inputs and pop-ups don't copy the page's text color by themselves */
-input, select, dialog { color: #334155; }
+input, select, dialog { color: var(--text); }
 
 /* The app stays phone-sized and centered, even on a big screen */
 #app {
   max-width: 430px;
   height: 100dvh;
   margin: 0 auto;
-  background: #f4f6fa;
+  background: var(--bg);
   display: flex;
   flex-direction: column;
   position: relative;
 }
 
 header {
-  background: #092C4C;
+  background: var(--main);
   padding: 10px 16px;
-  border-bottom: 1px solid #e3e8f0;
   display: flex;                   /* title on the left, Log out on the right */
   justify-content: space-between;
   align-items: center;
@@ -48,20 +61,20 @@ header {
   position: absolute;              /* sits on top of the whole app */
   inset: 0;
   z-index: 20;
-  background: #f4f6fa;
+  background: var(--bg);
   padding: 56px 24px;
   overflow-y: auto;
 }
-#auth-screen h2 { margin: 0 0 4px; font-size: 26px; color: #092C4C; }
+#auth-screen h2 { margin: 0 0 4px; font-size: 26px; color: var(--main-dark); }
 #auth-screen .muted { margin-bottom: 24px; }
-.auth-error { color: #b42318; font-size: 14px; min-height: 20px; margin: 0 0 8px; }
+.auth-error { color: var(--bad); font-size: 14px; min-height: 20px; margin: 0 0 8px; }
 .link-btn {
   width: 100%;
   height: 44px;
   margin-top: 8px;
   border: 0;
   background: none;
-  color: #1e40af;
+  color: var(--main);
   font-size: 15px;
   font-weight: 600;
 }
@@ -80,7 +93,7 @@ main {
 /* ---------- CARDS AND ROWS ---------- */
 .card {
   background: white;
-  border: 1px solid #e3e8f0;
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 14px;
   margin-bottom: 10px;
@@ -109,7 +122,7 @@ input, select {
   width: 100%;
   height: 48px;                    /* big enough to tap easily */
   font-size: 16px;                 /* 16px stops iPhone from zooming in */
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--input-line);
   border-radius: 12px;
   padding: 0 12px;
   margin: 4px 0 12px;
@@ -122,13 +135,13 @@ input, select {
   height: 48px;
   border: 0;
   border-radius: 12px;
-  background: #1e40af;
+  background: var(--main);
   color: white;
   font-size: 16px;
   font-weight: 600;
   margin-top: 6px;
 }
-.light  { background: white; color: #1e40af; border: 1px solid #cbd5e1; }
+.light  { background: white; color: var(--main); border: 1px solid var(--input-line); }
 .green  { background: #16a34a; color: white; }
 
 /* two buttons side by side (Utang cards) */
@@ -148,14 +161,14 @@ input, select {
   flex: none;
   width: 38px;
   height: 40px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--input-line);
   border-radius: 12px;
   background: white;
-  color: #1e40af;
+  color: var(--main);
   font-size: 20px;
   padding: 0;
 }
-.danger { background: white; color: #b42318; border: 1px solid #f1c0bb; }
+.danger { background: white; color: var(--bad); border: 1px solid #f1c0bb; }
 .small  { width: auto; height: 44px; padding: 0 14px; font-size: 14px; margin: 0; }
 
 /* round "+ Add" button that floats above the bottom menu */
@@ -167,12 +180,12 @@ input, select {
   height: 52px;
   padding: 0 20px;
   border-radius: 26px;
-  box-shadow: 0 6px 16px rgba(30, 64, 175, 0.3);
+  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.3);
 }
 
 /* ---------- BIG NUMBER CARDS ---------- */
 .hero {
-  background: #1e3a8a;
+  background: var(--main-dark);
   color: white;
   border-radius: 16px;
   padding: 16px;
@@ -181,20 +194,20 @@ input, select {
 .hero strong, .owe strong { display: block; font-size: 34px; }
 
 .owe { background: #fff4f2; border-color: #f1c0bb; }
-.owe strong, .red { color: #b42318; }
+.owe strong, .red { color: var(--bad); }
 
 /* ---------- SMALL THINGS ---------- */
-.muted { color: #5b6577; font-size: 13px; margin: 0; }
+.muted { color: var(--text-soft); font-size: 13px; margin: 0; }
 .small-text { font-size: 12px; }                       /* a little smaller than .muted (13px) */
 /* small plain button below the date */
 #daily-carry {
   height: 36px;
   padding: 0 12px;
   margin: 0 0 20px;                /* space between the button and the Opening / Closing labels */
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--input-line);
   border-radius: 10px;
-  background: #1e40af;             /* the app's blue */
-  border-color: #1e40af;
+  background: var(--main);             /* the app's blue */
+  border-color: var(--main);
   color: white;
   font-size: 13px;
   font-weight: 500;
@@ -204,44 +217,44 @@ input, select {
   width: 100%;
   border-collapse: collapse;
   background: white;
-  border: 1px solid #e3e8f0;
+  border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
 }
 .list-table th {
   text-align: left;
   padding: 8px 6px;
-  color: #5b6577;
+  color: var(--text-soft);
   font-size: 12px;
-  font-weight: 500;
-  border-bottom: 1px solid #e3e8f0;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
 }
-.list-table td { padding: 10px 6px; border-bottom: 1px solid #eef1f6; vertical-align: middle; font-size: 13px; }
+.list-table td { padding: 11px 6px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; font-size: 15px; }
 .list-table tr:last-child td { border-bottom: 0; }
 .list-table th:first-child, .list-table td:first-child { padding-left: 12px; }
 .list-table th:last-child, .list-table td:last-child { padding-right: 12px; }
-.list-table .name-cell { word-break: break-word; font-size: 14px; }
+.list-table .name-cell { word-break: break-word; font-size: 15px; font-weight: 600; }
 .list-table .right { text-align: right; white-space: nowrap; }
-.list-table .muted { font-size: 13px; }
-.list-table .key { font-weight: 700; font-size: 14px; }          /* price and stock are the important numbers */
+.list-table .muted { font-size: 13px; }               /* cost and profit: smaller and softer */
+.list-table .key { font-weight: 700; font-size: 16px; }          /* price and stock: the most important numbers, biggest and boldest */
 .list-table th.gap-left, .list-table td.gap-left { padding-left: 16px; }   /* space between cost/profit and price/stock */
 /* Daily table: the number columns are only as wide as their boxes, so the product name gets all the rest */
 .list-table .num-cell { width: 1%; white-space: nowrap; }
 .list-table .field-row { margin: 0; }
-.list-table .num-input { width: 44px; height: 40px; margin: 0; padding: 0 4px; text-align: center; border: 0; }
+.list-table .num-input { width: 44px; height: 40px; margin: 0; padding: 0 4px; text-align: center; border: 0; font-weight: 600; }
 .list-table .field-row input { width: 44px; padding: 0 4px; text-align: center; }
 /* keep the date's calendar arrow away from the right edge */
 #daily-date { padding-right: 16px; }
 #daily-date::-webkit-calendar-picker-indicator { margin: 0 6px 0 0; }
-.low   { color: #b54708; font-weight: 700; }
+.low   { color: var(--warn); font-weight: 700; }
 .paid  { opacity: 0.6; }
-.empty { text-align: center; color: #5b6577; padding: 30px 0; }
+.empty { text-align: center; color: var(--text-soft); padding: 30px 0; }
 
 /* ---------- BOTTOM NAVIGATION ---------- */
 nav {
   display: flex;
   background: white;
-  border-top: 1px solid #e3e8f0;
+  border-top: 1px solid var(--line);
 }
 nav button {
   flex: 1;
@@ -249,10 +262,10 @@ nav button {
   background: none;
   padding: 8px 0;
   font-size: 12px;
-  color: #5b6577;
+  color: var(--text-soft);
 }
 nav button span { display: block; font-size: 22px; }
-nav button.active { color: #1e40af; font-weight: 700; }
+nav button.active { color: var(--main); font-weight: 700; }
 
 /* ---------- POP-UP FORMS AND MESSAGE ---------- */
 dialog {
@@ -268,7 +281,7 @@ dialog {
   bottom: 84px;
   left: 16px;
   right: 16px;
-  background: #0f172a;
+  background: var(--text);
   color: white;
   padding: 12px;
   border-radius: 12px;
