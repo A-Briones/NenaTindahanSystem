@@ -10,6 +10,7 @@
   --line-soft: #e4eaf2;     /* thin lines between table rows */
   --input-line: #bfcbda;    /* borders of inputs and small buttons */
   --shadow: 0 1px 3px rgba(20, 40, 80, 0.10);   /* tiny shadow that lifts cards and tables off the page */
+  --good: #15803d;          /* green: save / mark as paid */
   --warn: #b45309;          /* "Low" stock */
   --bad: #b42318;           /* unpaid / delete */
 }
@@ -148,11 +149,12 @@ input, select {
   margin-top: 6px;
 }
 .light  { background: white; color: var(--main); border: 1px solid var(--input-line); }
-.green  { background: #16a34a; color: white; }
+.green  { background: var(--good); color: white; }
 
 /* two buttons side by side (Utang cards) */
 .btn-row { display: flex; gap: 10px; }
 .btn-row .btn { flex: 1; }
+.btn-row > div { flex: 1; }          /* empty spacer that keeps a lone button the same size as one in a pair */
 
 /* small round buttons beside the Daily Record inputs */
 .field-row { display: flex; gap: 4px; align-items: center; margin: 4px 0 0; }
@@ -210,18 +212,14 @@ input, select {
 /* ---------- SMALL THINGS ---------- */
 .muted { color: var(--text-soft); font-size: 13px; margin: 0; }
 .small-text { font-size: 12px; }                       /* a little smaller than .muted (13px) */
-/* small plain button below the date */
+/* Daily: "Render previous stock" and "Save daily record" side by side, both small */
+.daily-actions { margin-bottom: 16px; }
+.daily-actions button { height: 36px; margin: 0; border-radius: 10px; font-size: 13px; font-weight: 500; }
 #daily-carry {
-  height: 36px;
-  padding: 0 12px;
-  margin: 0 0 16px;                /* space between the button and the Opening / Closing labels */
-  border: 1px solid var(--input-line);
-  border-radius: 10px;
+  flex: 1;
+  border: 0;
   background: var(--main);             /* the app's blue */
-  border-color: var(--main);
   color: white;
-  font-size: 13px;
-  font-weight: 500;
 }
 /* Daily page as a table: one row per product */
 .list-table {
@@ -250,6 +248,8 @@ input, select {
 .list-table .right { text-align: right; white-space: nowrap; }
 .list-table .muted { font-size: 13px; }               /* cost and profit: smaller and softer */
 .list-table .key { font-weight: 600; font-size: 16px; }          /* price and stock: the most important numbers, biggest and boldest */
+/* stock number: same size, but softer than the price */
+.list-table .soft { color: var(--text-soft); font-weight: 500; }
 .list-table th.gap-left, .list-table td.gap-left { padding-left: 16px; }   /* space between cost/profit and price/stock */
 /* Daily table: the number columns are only as wide as their boxes, so the product name gets all the rest */
 .list-table .num-cell { width: 1%; white-space: nowrap; }
@@ -290,6 +290,14 @@ dialog {
   max-width: 400px;
   padding: 20px;
 }
+/* the page behind a pop-up is dimmed and blurred */
+dialog::backdrop {
+  background: rgba(20, 40, 80, 0.35);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+/* labels inside pop-ups are quiet; what you type is what matters */
+dialog label { color: var(--text-soft); font-size: 13px; font-weight: 500; }
 
 #message {
   position: absolute;

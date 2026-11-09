@@ -133,7 +133,7 @@ function renderProducts() {
         <td class="name-cell">${esc(p.name)}</td>
         <td class="right muted">${money(p.cost)}<br>${money(p.price - p.cost)}</td>
         <td class="right key gap-left">${money(p.price)}</td>
-        <td class="right key ${lowStock ? "low" : ""}">${p.stock}${lowStock ? "<br><span class='small-text'>Low</span>" : ""}</td>
+        <td class="right key ${lowStock ? "low" : "soft"}">${p.stock}${lowStock ? "<br><span class='small-text'>Low</span>" : ""}</td>
       </tr>`;
   }
 
