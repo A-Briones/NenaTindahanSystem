@@ -242,27 +242,35 @@ async function renderDaily() {
       closing = saved[p.id].closing;
     }
     html += `
-      <div class="card">
-        <b>${esc(p.name)}</b>
-        <div class="two daily-inputs">
+      <tr>
+        <td class="name-cell"><b>${esc(p.name)}</b></td>
+        <td>
           <div class="field-row">
             <input id="open-${p.id}" type="number" inputmode="numeric" value="${opening}">
             <button class="step-btn stock" onclick="addStock(${p.id})">+</button>
           </div>
+        </td>
+        <td>
           <div class="field-row">
             <input id="close-${p.id}" type="number" inputmode="numeric" value="${closing}">
             <button class="step-btn" onclick="changeClosing(${p.id}, -1)">−</button>
             <button class="step-btn" onclick="changeClosing(${p.id}, 1)">+</button>
           </div>
-        </div>
-      </div>`;
+        </td>
+      </tr>`;
   }
 
   if (html === "") {
     html = `<p class="empty">Add products first (Products page).</p>`;
   } else {
-    // the Opening / Closing labels are shown once, above all the products
-    html = `<div class="two daily-head"><span class="small-label">Opening</span><span class="small-label">Closing</span></div>` + html;
+    // one table: the Product / Opening / Closing labels are the header row
+    html = `
+      <table class="daily-table">
+        <thead>
+          <tr><th>Product</th><th>Opening</th><th>Closing</th></tr>
+        </thead>
+        <tbody>${html}</tbody>
+      </table>`;
   }
   $("daily-list").innerHTML = html;
 }

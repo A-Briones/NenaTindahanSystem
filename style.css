@@ -197,8 +197,30 @@ input, select {
   font-size: 13px;
   font-weight: 500;
 }
-/* Daily cards are a bit tighter on top and bottom */
-#daily-list .card { padding: 10px 14px; margin-bottom: 6px; }   /* small gap between product cards (experiment) */
+/* Daily page as a table: one row per product */
+.daily-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 1px solid #e3e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.daily-table th {
+  text-align: left;
+  padding: 8px 6px;
+  color: #5b6577;
+  font-size: 12px;
+  font-weight: 500;
+  border-bottom: 1px solid #e3e8f0;
+}
+.daily-table td { padding: 6px; border-bottom: 1px solid #eef1f6; vertical-align: middle; }
+.daily-table tr:last-child td { border-bottom: 0; }
+.daily-table th:first-child, .daily-table td:first-child { padding-left: 12px; }
+.daily-table .name-cell { word-break: break-word; font-size: 14px; }
+/* inside the table the number box has a fixed width (the 100%-based width only works in the old cards) */
+.daily-table .field-row { margin: 0; }
+.daily-table .field-row input { width: 52px; padding: 0 4px; text-align: center; }
 /* keep the date's calendar arrow away from the right edge */
 #daily-date { padding-right: 16px; }
 #daily-date::-webkit-calendar-picker-indicator { margin: 0 6px 0 0; }
