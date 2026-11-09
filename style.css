@@ -1,13 +1,15 @@
 /* ---------- COLORS (change them here, everything else follows) ---------- */
 :root {
-  --main: #0f766e;          /* teal: header, buttons, active things */
-  --main-dark: #115e59;     /* darker teal: big number card */
-  --bg: #f4f8f7;            /* page background */
-  --text: #26373a;          /* main text: names, prices, stock, numbers */
-  --text-soft: #5f7377;     /* secondary text: labels, cost, profit */
-  --line: #dde8e6;          /* card and table borders */
-  --line-soft: #ebf1f0;     /* thin lines between table rows */
-  --input-line: #c5d3d1;    /* borders of inputs and small buttons */
+  --main: #2a5bd7;          /* one calm blue: buttons, active tab, links */
+  --main-dark: #1e44a8;     /* darker blue: big numbers on the tinted card */
+  --tint: #d8e3fb;          /* light blue tint: big number card */
+  --bg: #e9eef5;            /* page background: cool gray, darker than the white cards so tables stand out */
+  --text: #243447;          /* main text: names, prices, stock, numbers */
+  --text-soft: #5b6b7e;     /* secondary text: labels, cost, profit */
+  --line: #ccd6e3;          /* card and table borders */
+  --line-soft: #e4eaf2;     /* thin lines between table rows */
+  --input-line: #bfcbda;    /* borders of inputs and small buttons */
+  --shadow: 0 1px 3px rgba(20, 40, 80, 0.10);   /* tiny shadow that lifts cards and tables off the page */
   --warn: #b45309;          /* "Low" stock */
   --bad: #b42318;           /* unpaid / delete */
 }
@@ -20,7 +22,7 @@
 
 body {
   margin: 0;
-  background: #dfe8e6;            /* gray area around the app on desktop */
+  background: #d5dde8;            /* gray area around the app on desktop */
   color: var(--text);                 /* soft dark gray-blue instead of pure black */
 }
 
@@ -39,7 +41,8 @@ input, select, dialog { color: var(--text); }
 }
 
 header {
-  background: var(--main);
+  background: white;
+  border-bottom: 1px solid var(--line);
   padding: 10px 16px;
   display: flex;                   /* title on the left, Log out on the right */
   justify-content: space-between;
@@ -49,10 +52,10 @@ header {
 .logout {
   height: 34px;
   padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--input-line);
   border-radius: 10px;
   background: none;
-  color: white;
+  color: var(--text-soft);
   font-size: 13px;
 }
 
@@ -65,7 +68,7 @@ header {
   padding: 56px 24px;
   overflow-y: auto;
 }
-#auth-screen h2 { margin: 0 0 4px; font-size: 26px; color: var(--main-dark); }
+#auth-screen h2 { margin: 0 0 4px; font-size: 26px; color: var(--text); }
 #auth-screen .muted { margin-bottom: 24px; }
 .auth-error { color: var(--bad); font-size: 14px; min-height: 20px; margin: 0 0 8px; }
 .link-btn {
@@ -79,7 +82,7 @@ header {
   font-weight: 600;
 }
 
-h1 { margin: 0; font-size: 20px; color: #FFFFFF; }
+h1 { margin: 0; font-size: 20px; color: var(--text); }
 h3 { margin: 16px 0 8px; }
 
 main {
@@ -97,6 +100,7 @@ main {
   border-radius: 14px;
   padding: 14px;
   margin-bottom: 10px;
+  box-shadow: var(--shadow);
 }
 
 .row {
@@ -180,18 +184,20 @@ input, select {
   height: 52px;
   padding: 0 20px;
   border-radius: 26px;
-  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.3);
+  box-shadow: 0 6px 16px rgba(42, 91, 215, 0.3);
 }
 
 /* ---------- BIG NUMBER CARDS ---------- */
 .hero {
-  background: var(--main-dark);
-  color: white;
+  background: var(--tint);
+  border: 1px solid #bfd0f6;
+  color: var(--text);
   border-radius: 16px;
   padding: 16px;
   margin-bottom: 10px;
 }
 .hero strong, .owe strong { display: block; font-size: 34px; }
+.hero strong { color: var(--main-dark); }
 
 .owe { background: #fff4f2; border-color: #f1c0bb; }
 .owe strong, .red { color: var(--bad); }
@@ -203,7 +209,7 @@ input, select {
 #daily-carry {
   height: 36px;
   padding: 0 12px;
-  margin: 0 0 20px;                /* space between the button and the Opening / Closing labels */
+  margin: 0 0 16px;                /* space between the button and the Opening / Closing labels */
   border: 1px solid var(--input-line);
   border-radius: 10px;
   background: var(--main);             /* the app's blue */
@@ -220,6 +226,7 @@ input, select {
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
+  box-shadow: var(--shadow);
 }
 .list-table th {
   text-align: left;
@@ -244,8 +251,10 @@ input, select {
 .list-table .field-row { margin: 0; }
 .list-table .num-input { width: 44px; height: 40px; margin: 0; padding: 0 4px; text-align: center; border: 0; font-weight: 600; }
 .list-table .field-row input { width: 44px; padding: 0 4px; text-align: center; }
-/* keep the date's calendar arrow away from the right edge */
-#daily-date { padding-right: 16px; }
+/* Date label and the date box side by side, smaller so they don't take over the page */
+.date-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.date-row label { color: var(--text-soft); }
+.date-row input { flex: 1; height: 40px; margin: 0; font-weight: 500; padding-right: 16px; }
 #daily-date::-webkit-calendar-picker-indicator { margin: 0 6px 0 0; }
 .low   { color: var(--warn); font-weight: 700; }
 .paid  { opacity: 0.6; }

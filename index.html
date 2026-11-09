@@ -46,8 +46,10 @@
 
     <!-- ========== PAGE 2: DAILY RECORD ========== -->
     <section id="page-daily" class="page hidden">
-      <label>Date</label>
-      <input id="daily-date" type="date" onchange="renderDaily()">
+      <div class="date-row">
+        <label for="daily-date">Date</label>
+        <input id="daily-date" type="date" onchange="renderDaily()">
+      </div>
       <button id="daily-carry" onclick="useLastClosing()">Render previous stock</button>
       <div id="daily-list"></div>
       <button class="btn" onclick="saveDaily()">Save daily record</button>
