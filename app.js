@@ -131,7 +131,7 @@ function renderProducts() {
       <tr onclick="openProduct(${p.id})">
         <td class="name-cell">${esc(p.name)}</td>
         <td class="right muted">${money(p.cost)}<br>${money(p.price - p.cost)}</td>
-        <td class="right key gap-left">${money(p.price)}</td>
+        <td class="right key soft gap-left">${money(p.price)}</td>
         <td class="right key soft">${p.stock}</td>
       </tr>`;
   }

@@ -153,7 +153,10 @@ input, select {
 /* two buttons side by side (Utang cards) */
 .btn-row { display: flex; gap: 10px; }
 .btn-row .btn { flex: 1; }
-.btn-row > div { flex: 1; }          /* empty spacer that keeps a lone button the same size as one in a pair */
+.btn-row > div { flex: 1; }
+/* two equal columns for pop-up buttons: a lone button (Delete) is exactly as wide as Save */
+.btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-pair .btn { width: 100%; min-width: 0; }
 
 /* small round buttons beside the Daily Record inputs */
 .field-row { display: flex; gap: 4px; align-items: center; margin: 4px 0 0; }
@@ -258,6 +261,12 @@ input, select {
 .inline-field { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .inline-field label { color: var(--text-soft); }
 .inline-field input { flex: 1; height: 40px; margin: 0; font-weight: 500; padding-right: 16px; }
+#page-products .inline-field { margin-bottom: 16px; }       /* a little space between the search row and the table */
+/* Profit: "From [date]" and "To [date]" side by side, each label level with its own box, a bit smaller */
+.profit-range { margin-bottom: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* minmax(0, ..) lets the boxes shrink to fit instead of spilling out */
+.profit-range .inline-field { gap: 8px; margin-bottom: 0; }
+.profit-range label { font-size: 13px; font-weight: 500; }
+.profit-range input { height: 36px; min-width: 0; font-size: 14px; padding: 0 8px; }
 #daily-date::-webkit-calendar-picker-indicator { margin: 0 6px 0 0; }
 .paid  { opacity: 0.6; }
 .empty { text-align: center; color: var(--text-soft); padding: 30px 0; }

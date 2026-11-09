@@ -97,9 +97,9 @@
         <button class="btn light small" onclick="setRange('month')">This month</button>
       </div>
 
-      <div class="two">
-        <div><label>From</label><input id="profit-from" type="date" onchange="renderProfit()"></div>
-        <div><label>To</label><input id="profit-to" type="date" onchange="renderProfit()"></div>
+      <div class="two profit-range">
+        <div class="inline-field"><label for="profit-from">From</label><input id="profit-from" type="date" onchange="renderProfit()"></div>
+        <div class="inline-field"><label for="profit-to">To</label><input id="profit-to" type="date" onchange="renderProfit()"></div>
       </div>
 
       <div class="hero">Profit <strong id="profit-total">₱0</strong></div>
@@ -154,12 +154,12 @@
       <input id="product-stock" type="number" inputmode="numeric">
     </div>
   </div>
-  <div class="btn-row">
+  <div class="btn-pair">
     <button class="btn" onclick="saveProduct()">Save product</button>
     <button class="btn light" onclick="closeDialog('product-dialog')">Cancel</button>
   </div>
   <!-- Delete (edit mode only) sits under Save, same size as the Save button -->
-  <div class="btn-row">
+  <div class="btn-pair">
     <button class="btn danger" id="product-delete" onclick="deleteProduct()">Delete product</button>
     <div></div>
   </div>
@@ -174,12 +174,12 @@
   <input id="utang-amount" type="number" inputmode="decimal">
   <label>Date</label>
   <input id="utang-date" type="date">
-  <div class="btn-row">
+  <div class="btn-pair">
     <button class="btn" onclick="saveUtang()">Save</button>
     <button class="btn light" onclick="closeDialog('utang-dialog')">Cancel</button>
   </div>
   <!-- Delete (edit mode only) sits under Save, same size as the Save button -->
-  <div class="btn-row">
+  <div class="btn-pair">
     <button class="btn danger" id="utang-delete" onclick="deleteUtang()">Delete record</button>
     <div></div>
   </div>
