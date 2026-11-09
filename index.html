@@ -31,14 +31,14 @@
 
   <!-- TOP HEADER: the title changes for each page -->
   <header>
-    <h1 id="page-title">Products</h1>
+    <h1 id="page-title">Daily Record</h1>
     <button class="logout" onclick="logout()">Log out</button>
   </header>
 
   <main>
 
     <!-- ========== PAGE 1: PRODUCTS ========== -->
-    <section id="page-products" class="page">
+    <section id="page-products" class="page hidden">
       <div class="inline-field">
         <label for="search">Search</label>
         <input id="search" type="search" placeholder="Product name" oninput="renderProducts()">
@@ -48,7 +48,7 @@
     </section>
 
     <!-- ========== PAGE 2: DAILY RECORD ========== -->
-    <section id="page-daily" class="page hidden">
+    <section id="page-daily" class="page">
       <div class="inline-field">
         <label for="daily-date">Date</label>
         <input id="daily-date" type="date" onchange="renderDaily()">
@@ -162,6 +162,16 @@
   <div class="btn-pair">
     <button class="btn danger" id="product-delete" onclick="deleteProduct()">Delete product</button>
     <div></div>
+  </div>
+</dialog>
+
+<!-- ========== POP-UP: FEE RECORD (opens when you tap a record) ========== -->
+<dialog id="fee-dialog">
+  <h2>Fee record</h2>
+  <div id="fee-dialog-info"></div>
+  <div class="btn-pair">
+    <button class="btn danger" onclick="deleteFee()">Delete record</button>
+    <button class="btn light" autofocus onclick="closeDialog('fee-dialog')">Cancel</button>
   </div>
 </dialog>
 

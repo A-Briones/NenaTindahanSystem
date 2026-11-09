@@ -373,13 +373,29 @@ async function addFee() {
   showMessage("Record saved");
 }
 
-async function deleteFee(id) {
+// Tap a record in "Today's records" to open its pop-up. Delete lives there, away from the list.
+let feeRecords = [];            // today's records, kept so the pop-up can show the one you tapped
+let editingFeeId = null;
+
+function openFee(id) {
+  const f = feeRecords.find(function (item) { return item.id === id; });
+  editingFeeId = id;
+  $("fee-dialog-info").innerHTML =
+    `<div class="row"><span class="muted">Service</span><b>${esc(f.type)}</b></div>` +
+    `<div class="row"><span class="muted">Amount</span><b>${money(f.amount)}</b></div>` +
+    `<div class="row"><span class="muted">Fee earned</span><b>${money(f.fee)}</b></div>`;
+  $("fee-dialog").showModal();
+}
+
+async function deleteFee() {
   if (!confirm("Delete this record?")) return;
 
-  const result = await db.from("fees").delete().eq("id", id);
+  const result = await db.from("fees").delete().eq("id", editingFeeId);
   if (failed(result.error)) return;
 
+  closeDialog("fee-dialog");
   renderFees();
+  showMessage("Record deleted");
 }
 
 async function renderFees() {
@@ -387,18 +403,16 @@ async function renderFees() {
   const result = await db.from("fees").select("*").eq("date", today()).order("id");
   if (failed(result.error)) return;
 
+  feeRecords = result.data;
   let total = 0;
   let html = "";
 
   for (const f of result.data) {
     total += f.fee;
     html += `
-      <div class="card row">
+      <div class="card row" onclick="openFee(${f.id})">
         <div><b>${esc(f.type)}</b><br><span class="muted">${money(f.amount)}</span></div>
-        <div>
-          <b>+${money(f.fee)}</b>
-          <button class="btn danger small" onclick="deleteFee(${f.id})">Delete</button>
-        </div>
+        <b>+${money(f.fee)}</b>
       </div>`;
   }
 
@@ -655,12 +669,12 @@ async function logout() {
 // =====================================================
 //  START THE APP
 // =====================================================
-// Runs when someone is logged in: loads their data and opens the Products page
+// Runs when someone is logged in: loads their data and opens the Daily page
 async function enterApp() {
   showAuth(false);
   await loadProducts();
   setRange("today");          // fills the profit dates with today
-  showPage("products");       // open the Products page first
+  showPage("daily");          // open the Daily page first
 }
 
 async function startApp() {
