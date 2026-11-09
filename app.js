@@ -130,9 +130,8 @@ function renderProducts() {
     const lowStock = p.stock <= 5;   // 5 or less = "Low"
     html += `
       <tr onclick="openProduct(${p.id})">
-        <td class="name-cell"><b>${esc(p.name)}</b></td>
-        <td class="right muted">${money(p.cost)}</td>
-        <td class="right muted">${money(p.price - p.cost)}</td>
+        <td class="name-cell">${esc(p.name)}</td>
+        <td class="right muted">${money(p.cost)}<br>${money(p.price - p.cost)}</td>
         <td class="right key gap-left">${money(p.price)}</td>
         <td class="right key ${lowStock ? "low" : ""}">${p.stock}${lowStock ? "<br><span class='small-text'>Low</span>" : ""}</td>
       </tr>`;
@@ -141,11 +140,11 @@ function renderProducts() {
   if (html === "") {
     html = `<p class="empty">No products yet.<br>Tap "+ Add product".</p>`;
   } else {
-    // one table: Product / Price / Cost / Profit / Stock. Tap a row to edit.
+    // one table: Product / Cost + Profit (two lines) / Price / Stock. Tap a row to edit.
     html = `
       <table class="list-table">
         <thead>
-          <tr><th>Product</th><th class="right">Cost</th><th class="right">Profit</th><th class="right gap-left">Price</th><th class="right">Stock</th></tr>
+          <tr><th>Product</th><th class="right">Cost<br>Profit</th><th class="right gap-left">Price</th><th class="right">Stock</th></tr>
         </thead>
         <tbody>${html}</tbody>
       </table>`;
@@ -249,7 +248,7 @@ async function renderDaily() {
     }
     html += `
       <tr>
-        <td class="name-cell"><b>${esc(p.name)}</b></td>
+        <td class="name-cell">${esc(p.name)}</td>
         <td class="num-cell">
           <input class="num-input" id="open-${p.id}" type="number" inputmode="numeric" value="${opening}">
         </td>
