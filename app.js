@@ -189,6 +189,15 @@ async function saveProduct() {
     return;
   }
 
+  // do not allow two products with the same name (the Daily page would be confusing)
+  const duplicate = data.products.find(function (item) {
+    return item.id !== editingProductId && item.name.trim().toLowerCase() === name.toLowerCase();
+  });
+  if (duplicate) {
+    alert("You already have a product named \"" + duplicate.name + "\".");
+    return;
+  }
+
   const row = { name: name, price: price, cost: cost, stock: stock };
 
   let result;
@@ -208,7 +217,7 @@ async function saveProduct() {
 }
 
 async function deleteProduct() {
-  if (!confirm("Delete this product? Its daily records will be deleted too.")) return;
+  if (!confirm("Delete this product?\n\nIts daily records will be deleted too, so its past sales will also disappear from the Profit page.")) return;
 
   const result = await db.from("products").delete().eq("id", editingProductId);
   if (failed(result.error)) return;
@@ -286,8 +295,8 @@ async function useLastClosing() {
     return;
   }
 
-  // newest records first, so the first one we meet for a product is its last closing
-  const result = await db.from("daily_records").select("product_id, closing").lt("date", date).order("date", { ascending: false });
+  // The last_closings function (Supabase) gives each product's most recent closing before this date
+  const result = await db.rpc("last_closings", { p_date: date });
   if (failed(result.error)) return;
 
   const last = {};
